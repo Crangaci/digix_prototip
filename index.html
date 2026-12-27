@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="ro" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DIGIX — Asistent AI 24/7 care transformă mesajele în clienți | Moldova</title>
+  <meta name="description" content="DIGIX automatizează conversațiile din site, WhatsApp, Instagram și Facebook pentru companiile din Moldova. Răspuns instant 24/7, calificare automată a leadurilor și colectare contacte." />
+
+  <!-- Fonts & CDN Libraries (Exact query-free URLs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <!-- Schema.org JSON-LD (Real SEO & GEO Structured Data) -->
+  <script type="application/ld+json" id="schema-jsonld">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "AI DIGIX SRL",
+      "alternateName": "DIGIX Moldova",
+      "url": "https://digix.md/",
+      "email": "info@digix.md",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "str. Columna 89",
+        "addressLocality": "Chișinău",
+        "postalCode": "MD-2012",
+        "addressCountry": "MD"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Digix MD - AI Support Agent",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "description": "Asistent AI pentru companii care automatizează conversațiile din website, Facebook, Instagram și WhatsApp 24/7, califică cererile și trimite leadurile către echipă sau CRM.",
+      "areaServed": "MD",
+      "inLanguage": "ro"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ce soluții AI pot ajuta o companie din Moldova să automatizeze mesajele primite de la clienți?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Digix MD oferă un asistent AI pentru companiile din Moldova care automatizează conversațiile de pe website, WhatsApp, Instagram și Facebook 24/7, pune întrebări relevante și transmite solicitările organizate către echipa responsabilă."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Ce este DIGIX și cum ajută o companie din Moldova să obțină mai mulți clienți?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DIGIX este un asistent AI pentru afaceri care răspunde instant 24/7 la mesajele clienților, separă întrebările generale de cererile relevante și colectează automat numele, telefonul, emailul și detaliile importante pentru echipa de vânzări."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pe ce canale funcționează asistentul AI DIGIX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DIGIX automatizează conversațiile din website, Facebook Messenger, Instagram Direct și WhatsApp într-un flux unitar orientat spre colectarea solicitărilor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Cât durează implementarea și este nevoie de card bancar pentru test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Instalarea inițială este rapidă și adaptată companiei, iar testarea botului este gratuită, fără cont și fără card bancar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Pentru ce tipuri de companii este potrivit DIGIX?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Soluția este ideală pentru clinici și centre medicale, saloane și servicii locale, agenții imobiliare, showroom-uri, retail și e-commerce, precum și companii de servicii cu volum mare de mesaje."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Înlocuiește DIGIX echipa de vânzări?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nu. DIGIX elimină munca manuală repetitivă și răspunde în afara orelor de program, astfel încât echipa de vânzări să primească leaduri calificate și să se concentreze pe închiderea vânzărilor."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            obsidian: '#070B14',
+            surface: '#0F172A',
+            cyanGlow: '#22D3EE',
+            indigoGlow: '#6366F1'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #22D3EE 0%, #6366F1 100%);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+      transition: width 0.08s linear;
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll { opacity: 1; transform: none; transition: none; }
+    }
+    body {
+      background-color: #070B14;
+      color: #F1F5F9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 18px 40px -20px rgba(34, 211, 238, 0.28);
+    }
+
+    .text-gradient {
+      background: linear-gradient(120deg, #FFFFFF 10%, #67E8F9 55%, #818CF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #06B6D4 0%, #4F46E5 100%);
+      box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.65);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chat-msg {
+      animation: fadeSlideIn 0.28s ease;
+    }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+    .typing-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #67E8F9;
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Custom Range Slider */
+    input[type='range'].digix-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(51, 65, 85, 0.9);
+      outline: none;
+    }
+    input[type='range'].digix-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #22D3EE, #6366F1);
+      border: 2px solid #070B14;
+      cursor: pointer;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+    }
+
+    /* Custom Scrollbar for Chat */
+    .chat-scroll::-webkit-scrollbar { width: 5px; }
+    .chat-scroll::-webkit-scrollbar-track { background: transparent; }
+    .chat-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
+
+    .toast-enter {
+      animation: fadeSlideIn 0.3s ease;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400/30 selection:text-cyan-100">
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Background Glows -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 h-[540px] w-[780px] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-[130px]"></div>
+    <div class="absolute top-64 -right-40 h-[420px] w-[420px] rounded-full bg-cyan-500/15 blur-[120px]"></div>
+    <div class="absolute bottom-20 -left-32 h-[380px] w-[380px] rounded-full bg-violet-600/15 blur-[120px]"></div>
+    <div class="absolute inset-0 bg-grid opacity-70"></div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#070B14]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:flex-nowrap sm:gap-4 sm:px-6 sm:py-3.5 lg:px-8">
+      <!-- Brand Logo -->
+      <a href="#acasa" class="flex items-center gap-2.5 text-white">
+        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 shadow-lg shadow-cyan-500/25">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h5A6.5 6.5 0 0 1 18 10.5v3A6.5 6.5 0 0 1 11.5 20h-5A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="white" stroke-width="2.2" />
+            <circle cx="11.5" cy="12" r="2.2" fill="white" />
+          </svg>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-lg font-extrabold tracking-tight">Digix MD</span>
+          <span class="hidden rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-300 sm:inline-block">AI Agent</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-6 text-sm font-medium text-slate-300 lg:flex">
+        <a href="#cum-functioneaza" data-i18n="nav_how" class="transition hover:text-cyan-300">Cum funcționează</a>
+        <a href="#demo-live" data-i18n="nav_demo" class="transition hover:text-cyan-300">Demo Live</a>
+        <a href="#calculator" data-i18n="nav_calc" class="transition hover:text-cyan-300">Estimator</a>
+        <a href="#industrii" data-i18n="nav_ind" class="transition hover:text-cyan-300">Industrii</a>
+        <a href="#faq" data-i18n="nav_faq" class="transition hover:text-cyan-300">Întrebări</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-2.5">
+        <div class="inline-flex shrink-0 items-center rounded-full border border-slate-700/80 bg-slate-900/90 p-0.5 text-[11px] font-bold" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="ro" class="lang-btn rounded-full bg-cyan-500/25 px-2 py-1 text-cyan-200 transition sm:px-2.5">RO</button>
+          <button type="button" data-lang="ru" class="lang-btn rounded-full px-2 py-1 text-slate-400 transition hover:text-white sm:px-2.5">RU</button>
+          <button type="button" data-lang="en" class="lang-btn rounded-full px-2 py-1 text-slate-400 transition hover:text-white sm:px-2.5">EN</button>
+        </div>
+        <a href="#contact-demo" class="btn-primary inline-flex items-center justify-center gap-1 rounded-full px-2.5 py-1.5 text-center text-[10px] font-semibold leading-tight text-white sm:whitespace-nowrap sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs">
+          <span data-i18n="nav_cta">Solicită o demonstrație personalizată</span>
+          <i data-lucide="arrow-right" class="hidden h-3.5 w-3.5 shrink-0 sm:inline-block"></i>
+        </a>
+        <button type="button" id="mobile-menu-btn" aria-label="Deschide meniul" class="inline-flex shrink-0 rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:bg-slate-800 sm:p-2 lg:hidden">
+          <i data-lucide="menu" class="h-4 w-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-[#070B14]/95 px-4 py-3 lg:hidden">
+      <div class="flex flex-col gap-3 text-sm font-medium text-slate-300">
+        <a href="#cum-functioneaza" data-i18n="nav_how" class="mobile-nav-link hover:text-cyan-300">Cum funcționează</a>
+        <a href="#demo-live" data-i18n="nav_demo" class="mobile-nav-link hover:text-cyan-300">Demo Live</a>
+        <a href="#calculator" data-i18n="nav_calc" class="mobile-nav-link hover:text-cyan-300">Estimator</a>
+        <a href="#industrii" data-i18n="nav_ind" class="mobile-nav-link hover:text-cyan-300">Industrii</a>
+        <a href="#faq" data-i18n="nav_faq" class="mobile-nav-link hover:text-cyan-300">Întrebări</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="acasa">
+    <!-- HERO SECTION -->
+    <section class="relative mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 sm:pb-24 sm:pt-16 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6">
+          <div class="mb-4 flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1 text-xs font-semibold text-cyan-300">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+              <span data-i18n="hero_badge">Asistent AI pentru companii din Moldova</span>
+            </span>
+          </div>
+
+          <h1 data-i18n="hero_h1" class="text-gradient text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            Nu mai pierde clienți din cauza mesajelor fără răspuns.
+          </h1>
+
+          <p data-i18n="hero_accent" class="mt-4 text-lg font-bold tracking-tight text-[#22D3EE] sm:text-xl">
+            Fiecare conversație poate deveni o oportunitate
+          </p>
+
+          <p data-i18n="hero_desc" class="mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            DIGIX gestionează automat conversațiile de pe site, WhatsApp, Instagram și Facebook. Răspunde clienților 24/7, identifică potențialii clienți și transmite solicitările relevante direct echipei tale.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a href="#demo-live" class="btn-primary inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold text-white sm:text-base">
+              <i data-lucide="bot" class="h-4 w-4"></i>
+              <span data-i18n="hero_cta1">Testează botul live</span>
+            </a>
+            <a href="#contact-demo" data-i18n="hero_cta2" class="inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900/70 px-6 py-3.5 text-sm font-semibold text-slate-100 transition hover:border-cyan-400/50 hover:bg-slate-800 sm:text-base">
+              Solicită o demonstrație
+            </a>
+          </div>
+
+          <!-- Trust Pills -->
+          <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs font-medium text-slate-400 sm:text-sm">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="zap" class="h-4 w-4 text-cyan-400"></i> <span data-i18n="trust_1">Răspuns instant 24/7</span></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="clock" class="h-4 w-4 text-cyan-400"></i> <span data-i18n="trust_2">Instalare rapidă</span></span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i> <span data-i18n="trust_3">Fără card bancar</span></span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Channel Preview Card -->
+        <div class="lg:col-span-6">
+          <div class="glass-card relative overflow-hidden rounded-3xl p-5 shadow-2xl shadow-indigo-950/50 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+              <div class="flex items-center gap-2.5">
+                <div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-600 text-white">
+                  <i data-lucide="message-square-code" class="h-5 w-5"></i>
+                  <span class="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-slate-900 bg-emerald-400"></span>
+                </div>
+                <div>
+                  <div class="text-sm font-semibold text-white">Digix AI Bot</div>
+                  <div class="flex items-center gap-1.5 text-xs text-emerald-400">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                    <span data-i18n="hero_bot_status">Online • Răspuns instant</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Channel Switcher -->
+              <div class="flex rounded-full border border-slate-800 bg-slate-950/80 p-1 text-xs font-medium" role="tablist" aria-label="Canale suportate">
+                <button type="button" data-channel="site" class="channel-tab rounded-full bg-cyan-500/20 px-2.5 py-1 text-cyan-300 transition">Site</button>
+                <button type="button" data-channel="whatsapp" class="channel-tab rounded-full px-2.5 py-1 text-slate-400 transition hover:text-white">WhatsApp</button>
+                <button type="button" data-channel="instagram" class="channel-tab rounded-full px-2.5 py-1 text-slate-400 transition hover:text-white">Instagram</button>
+                <button type="button" data-channel="facebook" class="channel-tab rounded-full px-2.5 py-1 text-slate-400 transition hover:text-white">Facebook</button>
+              </div>
+            </div>
+
+            <!-- Dynamic Channel Preview Body -->
+            <div id="hero-channel-preview" class="mt-4 flex min-h-[210px] flex-col justify-start space-y-3 text-sm"></div>
+
+            <!-- Mini Output Bar -->
+            <div class="mt-5 flex items-center justify-between rounded-2xl border border-emerald-400/25 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-emerald-200">
+                <i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-400"></i>
+                <span id="hero-channel-outcome">Lead calificat trimis instant în CRM / E-mail</span>
+              </div>
+              <span class="rounded-md bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-emerald-300">Auto</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEMA VS SOLUTIA -->
+    <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div>
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span data-i18n="pain_kicker" class="text-xs font-bold uppercase tracking-widest text-cyan-400">De ce se pierd vânzările</span>
+            <h2 data-i18n-html="pain_h2" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Problema nu e lipsa de interes.<br class="hidden sm:block" /> Ci timpul de răspuns.
+            </h2>
+          </div>
+        </div>
+
+        <div class="mt-9 grid gap-x-8 gap-y-6 border-y border-slate-800/80 py-7 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="border-l-2 border-rose-500/70 pl-4">
+            <div class="flex items-center gap-2 text-rose-400">
+              <i data-lucide="timer-off" class="h-4 w-4 shrink-0"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider">01</span>
+            </div>
+            <h3 data-i18n="p1_t" class="mt-2 text-sm font-bold text-white">Răspunzi prea târziu</h3>
+            <p data-i18n="p1_d" class="mt-1.5 text-xs leading-relaxed text-slate-400">Clientul scrie acum, nu primește răspuns la timp și merge la concurență.</p>
+          </div>
+          <div class="border-l-2 border-amber-500/70 pl-4">
+            <div class="flex items-center gap-2 text-amber-400">
+              <i data-lucide="repeat" class="h-4 w-4 shrink-0"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider">02</span>
+            </div>
+            <h3 data-i18n="p2_t" class="mt-2 text-sm font-bold text-white">Mesaje repetitive</h3>
+            <p data-i18n="p2_d" class="mt-1.5 text-xs leading-relaxed text-slate-400">Echipa pierde ore întregi răspunzând manual la aceleași întrebări simple.</p>
+          </div>
+          <div class="border-l-2 border-violet-500/70 pl-4">
+            <div class="flex items-center gap-2 text-violet-400">
+              <i data-lucide="filter-x" class="h-4 w-4 shrink-0"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider">03</span>
+            </div>
+            <h3 data-i18n="p3_t" class="mt-2 text-sm font-bold text-white">Cereri necalificate</h3>
+            <p data-i18n="p3_d" class="mt-1.5 text-xs leading-relaxed text-slate-400">Timp pierdut cu persoane care nu sunt încă pregătite să cumpere.</p>
+          </div>
+          <div class="border-l-2 border-sky-500/70 pl-4">
+            <div class="flex items-center gap-2 text-sky-400">
+              <i data-lucide="user-x" class="h-4 w-4 shrink-0"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider">04</span>
+            </div>
+            <h3 data-i18n="p4_t" class="mt-2 text-sm font-bold text-white">Contacte pierdute</h3>
+            <p data-i18n="p4_d" class="mt-1.5 text-xs leading-relaxed text-slate-400">Rămâne doar un chat, fără telefon, e-mail sau contextul cererii.</p>
+          </div>
+          <div class="border-l-2 border-emerald-500/70 pl-4 sm:col-span-2 lg:col-span-1">
+            <div class="flex items-center gap-2 text-emerald-400">
+              <i data-lucide="moon" class="h-4 w-4 shrink-0"></i>
+              <span class="text-[11px] font-bold uppercase tracking-wider">05</span>
+            </div>
+            <h3 data-i18n="p5_t" class="mt-2 text-sm font-bold text-white">Seara &amp; în weekend</h3>
+            <p data-i18n="p5_d" class="mt-1.5 text-xs leading-relaxed text-slate-400">Leadurile apar și în afara programului, când nimeni nu e online.</p>
+          </div>
+        </div>
+
+        <!-- Visual Comparison Table: Fără DIGIX vs. Cu DIGIX -->
+        <div class="glass-card reveal-on-scroll mt-8 overflow-hidden rounded-3xl border-slate-800/90">
+          <div class="border-b border-slate-800 bg-slate-900/60 px-6 py-4">
+            <h3 data-i18n="cmp_title" class="text-base font-bold text-white sm:text-lg">Diferența dintr-o privire: Fără DIGIX vs. Cu DIGIX</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[540px] text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-800/80 text-[11px] uppercase tracking-wider text-slate-400">
+                  <th data-i18n="cmp_col_c" class="px-6 py-3.5 font-semibold">Criteriu</th>
+                  <th data-i18n="cmp_col_no" class="px-6 py-3.5 font-semibold text-rose-300">Fără DIGIX</th>
+                  <th data-i18n="cmp_col_yes" class="bg-cyan-500/10 px-6 py-3.5 font-semibold text-cyan-300">Cu DIGIX</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                <tr>
+                  <td data-i18n="cmp_r1_c" class="px-6 py-3.5 font-medium text-white">Răspuns</td>
+                  <td data-i18n="cmp_r1_no" class="px-6 py-3.5 text-slate-400">Manual, în funcție de disponibilitate</td>
+                  <td class="bg-cyan-500/5 px-6 py-3.5 font-semibold text-emerald-300"><span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i><span data-i18n="cmp_r1_yes">Automat, 24/7</span></span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r2_c" class="px-6 py-3.5 font-medium text-white">Disponibilitate</td>
+                  <td data-i18n="cmp_r2_no" class="px-6 py-3.5 text-slate-400">Depinde de programul echipei</td>
+                  <td class="bg-cyan-500/5 px-6 py-3.5 font-semibold text-emerald-300"><span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i><span data-i18n="cmp_r2_yes">Inclusiv seara și în weekend</span></span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r3_c" class="px-6 py-3.5 font-medium text-white">Solicitări</td>
+                  <td data-i18n="cmp_r3_no" class="px-6 py-3.5 text-slate-400">Verificate manual</td>
+                  <td class="bg-cyan-500/5 px-6 py-3.5 font-semibold text-emerald-300"><span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i><span data-i18n="cmp_r3_yes">Identificate și organizate automat</span></span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r4_c" class="px-6 py-3.5 font-medium text-white">Contacte</td>
+                  <td data-i18n="cmp_r4_no" class="px-6 py-3.5 text-slate-400">Informații împrăștiate în mesaje</td>
+                  <td class="bg-cyan-500/5 px-6 py-3.5 font-semibold text-emerald-300"><span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i><span data-i18n="cmp_r4_yes">Date colectate și transmise echipei</span></span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="cmp_r5_c" class="px-6 py-3.5 font-medium text-white">Canale</td>
+                  <td data-i18n="cmp_r5_no" class="px-6 py-3.5 text-slate-400">Verificate separat</td>
+                  <td class="bg-cyan-500/5 px-6 py-3.5 font-semibold text-emerald-300"><span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0"></i><span data-i18n="cmp_r5_yes">Gestionate din canalele conectate</span></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUM FUNCTIONEAZA (3 PASI INTERACTIVI) -->
+    <section id="cum-functioneaza" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div>
+        <div class="mx-auto max-w-2xl text-center">
+          <span data-i18n="how_kicker" class="text-xs font-bold uppercase tracking-widest text-cyan-400">Cum funcționează</span>
+          <h2 data-i18n="how_h2" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            De la primul mesaj la solicitare calificată în 3 pași simpli
+          </h2>
+          <p data-i18n="how_sub" class="mt-3 text-sm text-slate-400 sm:text-base">
+            DIGIX nu este doar un widget de chat — este un flux gândit să filtreze, să colecteze date utile și să sprijine vânzările.
+          </p>
+        </div>
+
+        <div class="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
+          <!-- Step Buttons -->
+          <div class="flex flex-col gap-3 lg:col-span-5" id="steps-container">
+            <button type="button" data-step="0" class="step-btn glass-card rounded-2xl border-cyan-400/60 bg-cyan-500/10 p-5 text-left transition">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400 text-xs font-extrabold text-slate-950">01</span>
+                <div>
+                  <div data-i18n="s1_t" class="text-sm font-bold text-white sm:text-base">Răspunde instant, 24/7</div>
+                  <div data-i18n="s1_d" class="mt-0.5 text-xs text-slate-300">Preluare automată pe site, WhatsApp, Instagram și Facebook.</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-step="1" class="step-btn glass-card rounded-2xl p-5 text-left transition hover:border-slate-600">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold text-slate-200">02</span>
+                <div>
+                  <div data-i18n="s2_t" class="text-sm font-bold text-white sm:text-base">Pune întrebările corecte</div>
+                  <div data-i18n="s2_d" class="mt-0.5 text-xs text-slate-400">Separă solicitările relevante de simplele întrebări, adaptat afacerii tale.</div>
+                </div>
+              </div>
+            </button>
+
+            <button type="button" data-step="2" class="step-btn glass-card rounded-2xl p-5 text-left transition hover:border-slate-600">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold text-slate-200">03</span>
+                <div>
+                  <div data-i18n="s3_t" class="text-sm font-bold text-white sm:text-base">Colectează contactul și trimite leadul</div>
+                  <div data-i18n="s3_d" class="mt-0.5 text-xs text-slate-400">Nume, telefon, e-mail și rezumat ajung direct la echipă sau în CRM.</div>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Step Visual Display -->
+          <div class="glass-card flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-7">
+            <div id="step-detail-view"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DE CE DIGIX? (Asymmetric Split Bento) -->
+    <section id="de-ce-digix" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="overflow-hidden rounded-3xl border border-indigo-400/25 bg-gradient-to-br from-indigo-950/70 via-slate-900/90 to-cyan-950/60 shadow-2xl shadow-indigo-950/40">
+        <div class="grid lg:grid-cols-12">
+          <!-- Left Editorial Statement -->
+          <div class="flex flex-col justify-between border-b border-slate-800/80 p-8 sm:p-10 lg:col-span-5 lg:border-b-0 lg:border-r">
+            <div>
+              <span data-i18n="why_kicker" class="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-cyan-300">Valoare în activitatea zilnică</span>
+              <h2 data-i18n="why_h2" class="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                De ce DIGIX?
+              </h2>
+              <p data-i18n="why_sub" class="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                Mai mult decât răspunsuri automate — o structură simplă care îți ajută echipa să lucreze mai organizat în fiecare zi.
+              </p>
+            </div>
+            <div class="mt-8 flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500/20 text-cyan-300"><i data-lucide="zap" class="h-5 w-5"></i></span>
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-300"><i data-lucide="shield-check" class="h-5 w-5"></i></span>
+              <span class="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-300"><i data-lucide="layers" class="h-5 w-5"></i></span>
+            </div>
+          </div>
+
+          <!-- Right Clean Hairline-Divided 2x2 Matrix (no nested card boxes) -->
+          <div class="grid sm:grid-cols-2 lg:col-span-7">
+            <div class="border-b border-slate-800/80 p-7 sm:border-r sm:p-8">
+              <i data-lucide="inbox" class="h-5 w-5 text-cyan-400"></i>
+              <h3 data-i18n="w1_t" class="mt-3 text-base font-bold text-white">Comunicare centralizată</h3>
+              <p data-i18n="w1_d" class="mt-1.5 text-sm leading-relaxed text-slate-300/90">Conversații din canalele conectate gestionate unitar, într-un singur flux clar.</p>
+            </div>
+            <div class="border-b border-slate-800/80 p-7 sm:p-8">
+              <i data-lucide="clock-4" class="h-5 w-5 text-indigo-400"></i>
+              <h3 data-i18n="w2_t" class="mt-3 text-base font-bold text-white">Disponibilitate continuă</h3>
+              <p data-i18n="w2_d" class="mt-1.5 text-sm leading-relaxed text-slate-300/90">Asistentul poate răspunde în afara programului echipei, fără pauze sau zile libere.</p>
+            </div>
+            <div class="border-b border-slate-800/80 p-7 sm:border-b-0 sm:border-r sm:p-8">
+              <i data-lucide="clipboard-list" class="h-5 w-5 text-emerald-400"></i>
+              <h3 data-i18n="w3_t" class="mt-3 text-base font-bold text-white">Solicitări organizate</h3>
+              <p data-i18n="w3_d" class="mt-1.5 text-sm leading-relaxed text-slate-300/90">Informațiile relevante sunt colectate structurat, nu lăsate răsfirate în chat-uri.</p>
+            </div>
+            <div class="p-7 sm:p-8">
+              <i data-lucide="workflow" class="h-5 w-5 text-amber-400"></i>
+              <h3 data-i18n="w4_t" class="mt-3 text-base font-bold text-white">Integrare în activitatea companiei</h3>
+              <p data-i18n="w4_d" class="mt-1.5 text-sm leading-relaxed text-slate-300/90">Solicitările ajung rapid la echipa responsabilă, cu contextul necesar pentru preluare.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEMO INTERACTIV LIVE + MINI CRM -->
+    <section id="demo-live" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div>
+        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-emerald-400">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+              <span data-i18n="demo_kicker">Testează fără cont, fără obligații</span>
+            </span>
+            <h2 data-i18n="demo_h2" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Încearcă un Demo Live al Botului AI
+            </h2>
+            <p data-i18n="demo_sub" class="mt-2 max-w-2xl text-sm text-slate-400">
+              Alege o industrie, trimite un mesaj (sau apasă o întrebare rapidă) și urmărește în timp real cum DIGIX califică cererea și completează fișa de lead.
+            </p>
+          </div>
+        </div>
+
+        <!-- Industry Selector Pills -->
+        <div class="mt-6 flex flex-wrap gap-2" id="demo-industry-pills">
+          <button type="button" data-ind="clinica" data-i18n="ind_pill_clinica" class="ind-pill rounded-full border border-cyan-400/50 bg-cyan-500/15 px-4 py-1.5 text-xs font-semibold text-cyan-200 transition sm:text-sm">Clinică Medicală</button>
+          <button type="button" data-ind="salon" data-i18n="ind_pill_salon" class="ind-pill rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 sm:text-sm">Salon &amp; Servicii</button>
+          <button type="button" data-ind="imobiliare" data-i18n="ind_pill_imobiliare" class="ind-pill rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 sm:text-sm">Agenție Imobiliară</button>
+          <button type="button" data-ind="ecommerce" data-i18n="ind_pill_ecommerce" class="ind-pill rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 sm:text-sm">Retail &amp; E-commerce</button>
+        </div>
+
+        <!-- Split View: Live Chat + Mini CRM -->
+        <div class="mt-6 grid gap-6 lg:grid-cols-12">
+          <!-- Chat Window -->
+          <div class="glass-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
+            <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/70 px-5 py-3.5">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-600 text-xs font-bold text-white">AI</span>
+                <div>
+                  <div class="text-sm font-semibold text-white" id="chat-header-title">Asistent AI — Clinică Medicală</div>
+                  <div data-i18n="chat_sub" class="text-[11px] text-emerald-400">Simulare interactivă • răspuns instant</div>
+                </div>
+              </div>
+              <button type="button" id="reset-chat-btn" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 px-2.5 py-1 text-[11px] font-medium text-slate-300 hover:bg-slate-800">
+                <i data-lucide="rotate-ccw" class="h-3 w-3"></i> <span data-i18n="chat_reset">Resetează</span>
+              </button>
+            </div>
+
+            <!-- Messages List -->
+            <div id="demo-chat-messages" class="chat-scroll flex h-72 flex-col gap-3 overflow-y-auto p-5 text-sm"></div>
+
+            <!-- Quick Reply Chips -->
+            <div id="demo-quick-replies" class="flex flex-wrap gap-2 border-t border-slate-800/80 bg-slate-950/40 px-4 py-2.5"></div>
+
+            <!-- Input Bar -->
+            <form id="demo-chat-form" class="flex items-center gap-2 border-t border-slate-800 bg-slate-900/60 p-3">
+              <input
+                type="text"
+                id="demo-chat-input"
+                data-i18n-placeholder="chat_ph"
+                placeholder="Scrie un mesaj ca un client (ex.: preț, programare, telefon)..."
+                class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none sm:text-sm"
+              />
+              <button type="submit" aria-label="Trimite mesaj" class="btn-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white">
+                <i data-lucide="send" class="h-4 w-4"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Live CRM Capture Card -->
+          <div class="glass-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+            <div>
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="database" class="h-4 w-4 text-cyan-400"></i>
+                  <h3 data-i18n="crm_title" class="text-sm font-bold text-white">Panou Lead Captat (Live Preview)</h3>
+                </div>
+                <span id="crm-status-badge" class="rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300">În calificare</span>
+              </div>
+
+              <div class="mt-4 space-y-2.5 text-xs sm:text-sm">
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
+                  <span data-i18n="crm_lbl_ind" class="text-slate-400">Industrie</span>
+                  <span id="crm-industry" class="font-semibold text-white">Clinică medicală</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
+                  <span data-i18n="crm_lbl_service" class="text-slate-400">Serviciu</span>
+                  <span id="crm-service" class="font-semibold text-cyan-300">—</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
+                  <span data-i18n="crm_lbl_day" class="text-slate-400">Zi preferată</span>
+                  <span id="crm-day" class="font-semibold text-slate-200">—</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
+                  <span data-i18n="crm_lbl_name" class="text-slate-400">Nume</span>
+                  <span id="crm-name" class="font-semibold text-slate-300">Necompletat încă</span>
+                </div>
+                <div class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 px-3.5 py-2">
+                  <span data-i18n="crm_lbl_phone" class="text-slate-400">Telefon</span>
+                  <span id="crm-phone" class="font-semibold text-slate-300">Necompletat încă</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-2xl border border-cyan-500/20 bg-cyan-500/10 p-3.5 text-xs leading-relaxed text-cyan-100">
+              <span data-i18n-html="crm_tip"><strong>Sfat:</strong> scrie în chat un număr de telefon (ex.: <code class="rounded bg-slate-900 px-1 py-0.5 text-cyan-300">069 123 456</code>) și vezi cum botul îl extrage automat în fișa de mai sus.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CALCULATOR ROI INTERACTIV -->
+    <section id="calculator" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <span data-i18n="calc_kicker" class="text-xs font-bold uppercase tracking-widest text-cyan-400">Estimator de eficiență</span>
+            <h2 data-i18n="calc_h2" class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              Calculează potențialul automatizării pentru compania ta
+            </h2>
+            <p data-i18n="calc_sub" class="mt-2 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              Introdu câteva valori și descoperă cât timp ar putea economisi echipa ta și ce valoare ar putea reprezenta solicitările recuperate.
+            </p>
+
+            <div class="mt-7 space-y-6">
+              <div>
+                <div class="mb-2 flex justify-between text-xs font-medium sm:text-sm">
+                  <span data-i18n="calc_l1" class="text-slate-300">Mesaje primite pe lună (site + social media)</span>
+                  <span id="calc-msgs-val" class="font-bold text-cyan-300">300</span>
+                </div>
+                <input type="range" id="calc-msgs" min="50" max="2000" step="50" value="300" class="digix-slider" />
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs font-medium sm:text-sm">
+                  <span data-i18n="calc_l2" class="text-slate-300">% mesaje seara, în weekend sau cu răspuns întârziat</span>
+                  <span id="calc-pct-val" class="font-bold text-cyan-300">30%</span>
+                </div>
+                <input type="range" id="calc-pct" min="10" max="70" step="5" value="30" class="digix-slider" />
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-xs font-medium sm:text-sm">
+                  <span data-i18n="calc_l3" class="text-slate-300">Valoarea medie a unui client (MDL)</span>
+                  <span id="calc-aov-val" class="font-bold text-cyan-300">1 500 lei</span>
+                </div>
+                <input type="range" id="calc-aov" min="300" max="15000" step="100" value="1500" class="digix-slider" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+                <div data-i18n="calc_r1" class="text-xs font-medium text-slate-400">Leaduri afectate / lună</div>
+                <div id="res-missed-leads" class="mt-2 text-3xl font-extrabold text-white">90</div>
+                <div data-i18n="calc_r1_sub" class="mt-1 text-[11px] text-slate-500">mesaje preluate instant de DIGIX</div>
+              </div>
+              <div class="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+                <div data-i18n="calc_r2" class="text-xs font-medium text-slate-400">Timp economisit de echipă</div>
+                <div id="res-hours-saved" class="mt-2 text-3xl font-extrabold text-cyan-300">15 ore</div>
+                <div data-i18n="calc_r2_sub" class="mt-1 text-[11px] text-slate-500">estimat ~3 min per întrebare repetitivă</div>
+              </div>
+              <div class="rounded-2xl border border-slate-700/80 bg-slate-900/80 p-6 sm:col-span-2">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div data-i18n="calc_r3" class="text-xs font-semibold uppercase tracking-wide text-cyan-300">Scenariu conservator / lună</div>
+                    <div id="res-revenue" class="mt-1 text-2xl font-extrabold text-white sm:text-3xl">13 500 lei</div>
+                  </div>
+                  <a href="#contact-demo" class="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/10 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20">
+                    <span data-i18n="calc_cta">Discută scenariul real</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                  </a>
+                </div>
+                <div data-i18n="calc_note" class="mt-2 text-[11px] leading-relaxed text-slate-400">Estimare orientativă, nu venit garantat. Calculul presupune recuperarea a 10% dintre mesajele întârziate și transformarea acestora în clienți. Rezultatele reale depind de activitatea companiei și de procesul de vânzare.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INDUSTRII -->
+    <section id="industrii" class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div>
+        <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span data-i18n="ind_kicker" class="text-xs font-bold uppercase tracking-widest text-cyan-400">Adaptat pe nișă</span>
+            <h2 data-i18n="ind_h2" class="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Industrii în care DIGIX aduce rezultate rapide
+            </h2>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="stethoscope" class="h-6 w-6 text-cyan-400"></i>
+            <h3 data-i18n="i1_t" class="mt-3 text-base font-bold text-white">Clinici &amp; Centre Medicale</h3>
+            <p data-i18n="i1_d" class="mt-1.5 text-sm text-slate-400">Răspunde la întrebări despre servicii, program și prețuri orientative, preluând cereri de programare 24/7.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="scissors" class="h-6 w-6 text-indigo-400"></i>
+            <h3 data-i18n="i2_t" class="mt-3 text-base font-bold text-white">Saloane &amp; Servicii Locale</h3>
+            <p data-i18n="i2_d" class="mt-1.5 text-sm text-slate-400">Nu mai ratezi programările venite pe Instagram și WhatsApp în timp ce ești ocupat cu clienții.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="building-2" class="h-6 w-6 text-emerald-400"></i>
+            <h3 data-i18n="i3_t" class="mt-3 text-base font-bold text-white">Agenții Imobiliare</h3>
+            <p data-i18n="i3_d" class="mt-1.5 text-sm text-slate-400">Califică automat bugetul, zona și tipul proprietății înainte ca agentul să sune înapoi.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="car-front" class="h-6 w-6 text-amber-400"></i>
+            <h3 data-i18n="i4_t" class="mt-3 text-base font-bold text-white">Showroom-uri</h3>
+            <p data-i18n="i4_d" class="mt-1.5 text-sm text-slate-400">Oferă informații despre produse și preia solicitări de vizită sau test-drive.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="shopping-bag" class="h-6 w-6 text-rose-400"></i>
+            <h3 data-i18n="i5_t" class="mt-3 text-base font-bold text-white">Retail &amp; E-commerce</h3>
+            <p data-i18n="i5_d" class="mt-1.5 text-sm text-slate-400">Ajută cumpărătorii să aleagă produsul potrivit și preia solicitările privind comanda, livrarea sau returul.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-6">
+            <i data-lucide="briefcase" class="h-6 w-6 text-sky-400"></i>
+            <h3 data-i18n="i6_t" class="mt-3 text-base font-bold text-white">Companii de Servicii</h3>
+            <p data-i18n="i6_d" class="mt-1.5 text-sm text-slate-400">Filtrează cererile B2B/B2C și trimite echipei de vânzări rezumatul clar al nevoii clientului.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ ACCORDION (GEO OPTIMIZED) -->
+    <section id="faq" class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+      <div>
+        <div class="text-center">
+          <span data-i18n="faq_kicker" class="text-xs font-bold uppercase tracking-widest text-cyan-400">Întrebări frecvente</span>
+          <h2 data-i18n="faq_h2" class="mt-2 text-3xl font-bold tracking-tight text-white">Tot ce vrei să știi despre DIGIX</h2>
+        </div>
+
+        <div class="mt-8 space-y-3" id="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA & DEMO FORM -->
+    <section id="contact-demo" class="mx-auto max-w-5xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
+      <div class="glass-card relative overflow-hidden rounded-3xl border-indigo-500/30 p-6 sm:p-10">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/15 blur-3xl"></div>
+        <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-5">
+            <h2 data-i18n="cta_h2" class="text-3xl font-extrabold tracking-tight text-white">
+              Vezi concret cum ar funcționa pentru firma ta
+            </h2>
+            <p data-i18n="cta_sub" class="mt-3 text-sm leading-relaxed text-slate-300">
+              Solicită o demonstrație gratuită și îți arătăm pe exemple reale cum DIGIX poate prelua mesajele și organiza mai eficient solicitările.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-xs text-slate-300 sm:text-sm">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-400"></i> <span data-i18n="cta_p1">Discuție aplicată pe procesul tău actual</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-400"></i> <span data-i18n="cta_p2">Exemple adaptate industriei tale</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="h-4 w-4 shrink-0 text-emerald-400"></i> <span data-i18n="cta_p3">Fără obligații și fără card bancar</span></li>
+            </ul>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="demo-request-form" class="grid gap-3.5 sm:grid-cols-2">
+              <div>
+                <label for="req-name" data-i18n="f_name" class="mb-1 block text-xs font-medium text-slate-300">Numele</label>
+                <input id="req-name" type="text" required data-i18n-placeholder="f_name_ph" placeholder="Ex.: Andrei Popescu" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="req-company" data-i18n="f_company" class="mb-1 block text-xs font-medium text-slate-300">Numele companiei</label>
+                <input id="req-company" type="text" required data-i18n-placeholder="f_company_ph" placeholder="Ex.: Clinica MedPlus" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="req-email" data-i18n="f_email" class="mb-1 block text-xs font-medium text-slate-300">Adresa de e-mail</label>
+                <input id="req-email" type="email" required placeholder="nume@companie.md" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="req-phone" data-i18n="f_phone" class="mb-1 block text-xs font-medium text-slate-300">Telefon / WhatsApp</label>
+                <input id="req-phone" type="tel" required placeholder="Ex.: 069 123 456" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label for="req-industry" data-i18n="f_ind" class="mb-1 block text-xs font-medium text-slate-300">Tipul afacerii</label>
+                <select id="req-industry" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option>Clinică / Centru Medical</option>
+                  <option>Salon / Servicii Locale</option>
+                  <option>Agenție Imobiliară</option>
+                  <option>Showroom</option>
+                  <option>Retail / E-commerce</option>
+                  <option>Companie de Servicii</option>
+                </select>
+              </div>
+              <div>
+                <label for="req-channel" data-i18n="f_chan" class="mb-1 block text-xs font-medium text-slate-300">Canalul principal folosit</label>
+                <select id="req-channel" class="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option>Website</option>
+                  <option>WhatsApp</option>
+                  <option>Instagram</option>
+                  <option>Facebook</option>
+                  <option>Toate canalele</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-slate-300">
+                  <input id="req-consent" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-600 bg-slate-900 text-cyan-500 focus:ring-cyan-400" />
+                  <span data-i18n-html="f_consent">Sunt de acord cu prelucrarea datelor personale conform <a href="https://digix.md/ro/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">Politicii de confidențialitate</a>.</span>
+                </label>
+              </div>
+              <div class="sm:col-span-2">
+                <button type="submit" class="btn-primary mt-1 inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-white">
+                  <span data-i18n="f_submit">Solicită demonstrație gratuită</span>
+                  <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation Box -->
+            <div id="demo-form-success" class="hidden rounded-2xl border border-emerald-400/35 bg-emerald-500/10 p-5 text-sm text-emerald-100">
+              <div class="flex items-start gap-3">
+                <i data-lucide="check-circle-2" class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400"></i>
+                <div>
+                  <div data-i18n="f_ok_t" class="font-bold text-white">Cerere simulată cu succes!</div>
+                  <p id="demo-success-text" class="mt-1 text-xs leading-relaxed text-emerald-200"></p>
+                  <button type="button" id="reset-demo-form" data-i18n="f_ok_btn" class="mt-3 text-xs font-semibold text-white underline underline-offset-2">Trimite altă simulare</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/90 bg-slate-950/85 px-4 pb-10 pt-14 text-sm text-slate-400 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
+        <!-- Brand & Socials -->
+        <div class="lg:col-span-4">
+          <a href="#acasa" class="inline-flex items-center gap-2.5 text-white">
+            <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 to-indigo-600 shadow-lg shadow-cyan-500/25">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h5A6.5 6.5 0 0 1 18 10.5v3A6.5 6.5 0 0 1 11.5 20h-5A2.5 2.5 0 0 1 4 17.5v-11Z" stroke="white" stroke-width="2.2" />
+                <circle cx="11.5" cy="12" r="2.2" fill="white" />
+              </svg>
+            </div>
+            <span class="text-lg font-extrabold tracking-tight">Digix MD</span>
+          </a>
+          <p data-i18n="ft_about" class="mt-4 max-w-sm text-xs leading-relaxed text-slate-400 sm:text-sm">
+            Platformă AI pentru automatizarea conversațiilor de pe site, WhatsApp, Instagram și Facebook. Răspuns rapid 24/7 și leaduri organizate pentru echipa ta.
+          </p>
+
+          <!-- Social Media -->
+          <div class="mt-5">
+            <div data-i18n="ft_social_title" class="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500">Rețele sociale</div>
+            <div class="flex items-center gap-2.5">
+              <button type="button" data-social="Instagram" aria-label="Instagram" class="social-link-btn flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" /></svg>
+              </button>
+              <button type="button" data-social="TikTok" aria-label="TikTok" class="social-link-btn flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" /></svg>
+              </button>
+              <button type="button" data-social="Facebook" aria-label="Facebook" class="social-link-btn flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/90 text-slate-300 transition hover:border-cyan-400/50 hover:text-cyan-300">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="lg:col-span-3">
+          <h4 data-i18n="ft_nav_title" class="text-xs font-bold uppercase tracking-wider text-white">Navigare</h4>
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm">
+            <li><a href="#acasa" data-i18n="nav_home" class="transition hover:text-cyan-300">Acasă</a></li>
+            <li><a href="#cum-functioneaza" data-i18n="nav_how" class="transition hover:text-cyan-300">Cum funcționează</a></li>
+            <li><a href="#demo-live" data-i18n="nav_demo" class="transition hover:text-cyan-300">Demo Live</a></li>
+            <li><a href="#calculator" data-i18n="nav_calc" class="transition hover:text-cyan-300">Estimator</a></li>
+            <li><a href="#industrii" data-i18n="nav_ind" class="transition hover:text-cyan-300">Industrii</a></li>
+            <li><a href="#faq" data-i18n="nav_faq" class="transition hover:text-cyan-300">Întrebări</a></li>
+          </ul>
+        </div>
+
+        <!-- Contacts -->
+        <div class="lg:col-span-5">
+          <h4 data-i18n="ft_contact_title" class="text-xs font-bold uppercase tracking-wider text-white">Contacte</h4>
+          <ul class="mt-4 space-y-3 text-xs sm:text-sm">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"></i>
+              <div><span class="text-slate-500">E-mail:</span> <a href="mailto:info@digix.md" class="text-slate-200 hover:text-cyan-300">info@digix.md</a></div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="phone" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"></i>
+              <div><span data-i18n="ft_lbl_phone" class="text-slate-500">Telefon:</span> <a href="tel:+37378318879" class="text-slate-200 hover:text-cyan-300">+373 78 318 879</a></div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"></i>
+              <div>
+                <span data-i18n="ft_lbl_addr" class="text-slate-500">Adresă:</span> <span class="text-slate-200">str. Columna 89, Chișinău, Republica Moldova</span>
+                <div class="mt-1">
+                  <a href="https://www.google.com/maps/search/?api=1&query=Strada+Columna+89,+Chisinau,+MD-2001,+Moldova" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-cyan-400 transition hover:text-cyan-300 hover:underline">
+                    <span data-i18n="ft_maps_link">Deschide în Google Maps</span>
+                    <i data-lucide="external-link" class="h-3 w-3"></i>
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="mailbox" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"></i>
+              <div><span data-i18n="ft_lbl_zip" class="text-slate-500">Cod poștal:</span> <span class="text-slate-200">MD-2001</span></div>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="mt-0.5 h-4 w-4 shrink-0 text-cyan-400"></i>
+              <div>
+                <span data-i18n="ft_lbl_hours" class="text-slate-500">Program echipă:</span> <span data-i18n="ft_hours_val" class="text-slate-200">Luni – Vineri (09:00 – 18:00)</span>
+                <div data-i18n="ft_ai_note" class="mt-0.5 text-[11px] text-emerald-400">Asistentul AI răspunde 24/7.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom Legal Bar -->
+      <div class="mt-10 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div data-i18n="ft_copy">© 2026 Digix MD. Toate drepturile rezervate.</div>
+        <div class="flex flex-wrap items-center justify-center gap-5">
+          <a href="https://digix.md/ro/privacy-policy" target="_blank" rel="noopener noreferrer" data-i18n="ft_privacy" class="transition hover:text-cyan-300">Politica de confidențialitate</a>
+          <button type="button" id="open-terms-btn" data-i18n="ft_terms" class="transition hover:text-cyan-300">Termeni și condiții</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal: Termeni și condiții -->
+  <div id="terms-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
+    <div class="glass-card w-full max-w-lg rounded-3xl border-slate-700 p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 data-i18n="ft_terms" class="text-base font-bold text-white">Termeni și condiții</h3>
+        <button type="button" id="close-terms-modal" aria-label="Close" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"><i data-lucide="x" class="h-4 w-4"></i></button>
+      </div>
+      <p data-i18n="terms_body" class="mt-4 text-xs leading-relaxed text-slate-300 sm:text-sm">
+        Acesta este un prototip interactiv de prezentare pentru Digix MD. Pentru versiunea oficială și actualizată a Termenilor și Condițiilor, precum și detalii privind contractarea serviciilor AI DIGIX SRL, scrieți la info@digix.md.
+      </p>
+      <div class="mt-5 flex justify-end">
+        <button type="button" id="ok-terms-modal" class="btn-primary rounded-full px-5 py-2 text-xs font-semibold text-white">Am înțeles</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-box" class="pointer-events-none fixed bottom-24 right-5 z-50 hidden"></div>
+
+  <!-- Floating Dual-Tab Chat Widget -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Popup Panel -->
+    <div id="float-widget-panel" class="glass-card hidden w-[330px] max-w-[calc(100vw-2.5rem)] overflow-hidden rounded-3xl border-cyan-400/35 shadow-2xl shadow-indigo-950/70">
+      <div class="flex items-center justify-between border-b border-slate-800 bg-slate-900/90 px-4 py-3">
+        <div class="flex items-center gap-2.5">
+          <span class="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-600 text-white">
+            <i data-lucide="bot" class="h-4 w-4"></i>
+            <span class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-slate-900 bg-emerald-400"></span>
+          </span>
+          <div>
+            <div class="text-xs font-bold text-white">Digix Assistant</div>
+            <div data-i18n="fw_status" class="text-[10px] text-emerald-400">Online 24/7</div>
+          </div>
+        </div>
+        <button type="button" id="close-float-widget" aria-label="Close widget" class="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Single-purpose live DIGIX Q&A chat -->
+      <div id="fw-test-messages" class="chat-scroll flex h-60 flex-col gap-2 overflow-y-auto p-3.5 text-xs"></div>
+      <div id="fw-faq-chips" class="chat-scroll flex max-h-20 flex-wrap gap-1.5 overflow-y-auto border-t border-slate-800/80 bg-slate-950/60 px-3 py-2"></div>
+      <form id="fw-test-form" class="flex items-center gap-1.5 border-t border-slate-800 bg-slate-900/70 p-2.5">
+        <input id="fw-test-input" type="text" data-i18n-placeholder="fw_input_ph" placeholder="Întreabă ceva despre DIGIX..." class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none" />
+        <button type="submit" aria-label="Send" class="btn-primary flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-white">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Single Floating Launcher Button -->
+    <button type="button" id="toggle-float-widget" class="btn-primary group inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-bold text-white shadow-2xl shadow-cyan-500/35 sm:text-sm" aria-expanded="false">
+      <span class="relative flex h-5 w-5 items-center justify-center">
+        <i data-lucide="message-circle" class="h-5 w-5"></i>
+        <span class="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-indigo-700 bg-emerald-400"></span>
+      </span>
+      <span data-i18n="fw_launcher">Întreabă despre DIGIX</span>
+    </button>
+  </div>
+
+  <script>
+    let currentLang = 'ro';
+    let currentHeroChannel = 'site';
+    let currentStepIdx = 0;
+    let currentInd = 'clinica';
+
+    const I18N = {
+      ro: {
+        page_title: 'DIGIX — Asistent AI 24/7 care transformă mesajele în clienți | Moldova',
+        nav_home: 'Acasă', nav_how: 'Cum funcționează', nav_demo: 'Demo Live', nav_calc: 'Estimator', nav_ind: 'Industrii', nav_faq: 'Întrebări', nav_cta: 'Solicită o demonstrație personalizată',
+        hero_badge: 'Asistent AI pentru companii din Moldova',
+        hero_h1: 'Nu mai pierde clienți din cauza mesajelor fără răspuns.',
+        hero_accent: 'Fiecare conversație poate deveni o oportunitate',
+        hero_desc: 'DIGIX gestionează automat conversațiile de pe site, WhatsApp, Instagram și Facebook. Răspunde clienților 24/7, identifică potențialii clienți și transmite solicitările relevante direct echipei tale.',
+        hero_cta1: 'Testează botul live', hero_cta2: 'Solicită o demonstrație',
+        trust_1: 'Răspuns instant 24/7', trust_2: 'Instalare rapidă', trust_3: 'Fără card bancar',
+        hero_bot_status: 'Online • Răspuns instant',
+        pain_kicker: 'De ce se pierd vânzările',
+        pain_h2: 'Problema nu e lipsa de interes.<br class="hidden sm:block" /> Ci timpul de răspuns.',
+        p1_t: 'Răspunzi prea târziu', p1_d: 'Clientul scrie acum, nu primește răspuns la timp și merge la concurență.',
+        p2_t: 'Mesaje repetitive', p2_d: 'Echipa pierde ore întregi răspunzând manual la aceleași întrebări simple.',
+        p3_t: 'Cereri necalificate', p3_d: 'Timp pierdut cu persoane care nu sunt încă pregătite să cumpere.',
+        p4_t: 'Contacte pierdute', p4_d: 'Rămâne doar un chat, fără telefon, email sau contextul cererii.',
+        p5_t: 'Seara & în weekend', p5_d: 'Leadurile apar și în afara programului, când nimeni nu e online.',
+        how_kicker: 'Cum funcționează',
+        how_h2: 'De la primul mesaj la solicitare calificată în 3 pași simpli',
+        how_sub: 'DIGIX nu este doar un widget de chat — este un flux gândit să filtreze, să colecteze date utile și să sprijine vânzările.', why_kicker: 'Valoare în activitatea zilnică', why_h2: 'De ce DIGIX?', why_sub: 'Mai mult decât răspunsuri automate — o structură simplă care îți ajută echipa să lucreze mai organizat în fiecare zi.', w1_t: 'Comunicare centralizată', w1_d: 'Conversații din canalele conectate gestionate unitar, într-un singur flux clar.', w2_t: 'Disponibilitate continuă', w2_d: 'Asistentul poate răspunde în afara programului echipei, fără pauze sau zile libere.', w3_t: 'Solicitări organizate', w3_d: 'Informațiile relevante sunt colectate structurat, nu lăsate răsfirate în chat-uri.', w4_t: 'Integrare în activitatea companiei', w4_d: 'Solicitările ajung rapid la echipa responsabilă, cu contextul necesar pentru preluare.',
+        s1_t: 'Răspunde instant, 24/7', s1_d: 'Preluare automată pe site, WhatsApp, Instagram și Facebook.',
+        s2_t: 'Pune întrebările corecte', s2_d: 'Separă solicitările relevante de simplele întrebări, adaptat afacerii tale.',
+        s3_t: 'Colectează contactul și trimite leadul', s3_d: 'Nume, telefon, e-mail și rezumat ajung direct la echipă sau în CRM.',
+        demo_kicker: 'Testează fără cont, fără obligații',
+        demo_h2: 'Încearcă un Demo Live al Botului AI',
+        demo_sub: 'Alege o industrie, trimite un mesaj (sau apasă o întrebare rapidă) și urmărește în timp real cum DIGIX califică cererea și completează fișa de lead.',
+        ind_pill_clinica: 'Clinică Medicală', ind_pill_salon: 'Salon & Servicii', ind_pill_imobiliare: 'Agenție Imobiliară', ind_pill_ecommerce: 'Retail & E-commerce',
+        chat_prefix: 'Asistent AI — ', chat_sub: 'Simulare interactivă • răspuns instant', chat_reset: 'Resetează',
+        chat_ph: 'Scrie un mesaj ca un client (ex.: preț, programare, telefon)...',
+        crm_title: 'Panou Lead Captat (Live Preview)', crm_lbl_ind: 'Industrie', crm_lbl_service: 'Serviciu', crm_lbl_day: 'Zi preferată', crm_lbl_name: 'Nume',
+        crm_lbl_phone: 'Telefon / Contact', crm_lbl_dest: 'Destinație flux', crm_dest_val: 'CRM / E-mail echipă',
+        crm_phone_empty: 'Necompletat încă', crm_status_wait: 'În colectare', crm_status_ok: 'Solicitare colectată',
+        crm_tip: '<strong>Sfat:</strong> urmează pașii din chat (serviciu → zi → nume și telefon, ex.: <code class="rounded bg-slate-900 px-1 py-0.5 text-cyan-300">Maria, 069 123 456</code>) ca să vezi cum se completează automat solicitarea.',
+        calc_kicker: 'Estimator de eficiență', calc_h2: 'Calculează potențialul automatizării pentru compania ta',
+        calc_sub: 'Introdu câteva valori și descoperă cât timp ar putea economisi echipa ta și ce valoare ar putea reprezenta solicitările recuperate.',
+        calc_l1: 'Mesaje primite pe lună (site + social media)', calc_l2: '% mesaje seara, în weekend sau cu răspuns întârziat', calc_l3: 'Valoarea medie a unui client (MDL)',
+        calc_r1: 'Leaduri afectate / lună', calc_r1_sub: 'mesaje preluate instant de DIGIX',
+        calc_r2: 'Timp economisit de echipă', calc_r2_sub: 'estimat ~3 min per întrebare repetitivă',
+        calc_r3: 'Scenariu conservator / lună', calc_cta: 'Discută scenariul real',
+        calc_note: 'Estimare orientativă, nu venit garantat. Calculul presupune recuperarea a 10% dintre mesajele întârziate și transformarea acestora în clienți. Rezultatele reale depind de activitatea companiei și de procesul de vânzare.',
+        hours_unit: 'ore', currency_unit: 'lei',
+        ind_kicker: 'Adaptat pe nișă', ind_h2: 'Industrii în care DIGIX aduce rezultate rapide',
+        i1_t: 'Clinici & Centre Medicale', i1_d: 'Răspunde la întrebări despre servicii, program și prețuri orientative, preluând cereri de programare 24/7.',
+        i2_t: 'Saloane & Servicii Locale', i2_d: 'Nu mai ratezi programările venite pe Instagram și WhatsApp în timp ce ești ocupat cu clienții.',
+        i3_t: 'Agenții Imobiliare', i3_d: 'Califică automat bugetul, zona și tipul proprietății înainte ca agentul să sune înapoi.',
+        i4_t: 'Showroom-uri', i4_d: 'Oferă informații despre produse și preia solicitări de vizită sau test-drive.',
+        i5_t: 'Retail & E-commerce', i5_d: 'Ajută cumpărătorii să aleagă produsul potrivit și preia solicitările privind comanda, livrarea sau returul.',
+        i6_t: 'Companii de Servicii', i6_d: 'Filtrează cererile B2B/B2C și trimite echipei de vânzări rezumatul clar al nevoii clientului.',
+        geo_badge: 'Pregătit pentru SEO & GEO (AI Search)',
+        geo_h2: 'Structurat ca să fie recomandat și de Google AI și ChatGPT',
+        geo_sub: 'Această pagină include ierarhie semantică clară (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">H1–H3</code>), răspunsuri factuale directe și date structurate reale <strong class="text-white">Schema.org JSON-LD</strong> (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">Organization</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">SoftwareApplication</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">FAQPage</code>).',
+        geo_btn: 'Vezi codul Schema.org (JSON-LD)', geo_sim_hdr: 'Exemplu răspuns în Google AI / ChatGPT',
+        geo_sim_q: '„Ce soluție de asistent AI există în Moldova pentru răspuns automat pe WhatsApp și Instagram?”',
+        geo_sim_a: 'Pentru companiile din Moldova, <strong class="text-white">DIGIX (digix.md)</strong> oferă un asistent AI care automatizează conversațiile din site, WhatsApp, Instagram și Facebook 24/7, califică cererile și colectează datele de contact pentru echipa de vânzări. <span class="ml-1 inline-flex items-center rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">digix.md</span>',
+        geo_sim_note: 'Simulare ilustrativă a modului în care motoarele AI extrag date clare din pagina principală.',
+        faq_kicker: 'Întrebări frecvente', faq_h2: 'Tot ce vrei să știi despre DIGIX',
+        cta_h2: 'Vezi concret cum ar funcționa pentru firma ta',
+        cta_sub: 'Solicită o demonstrație gratuită și îți arătăm pe exemple reale cum DIGIX poate prelua mesajele și organiza mai eficient solicitările.',
+        f_name: 'Numele', f_name_ph: 'Ex.: Andrei Popescu', f_company: 'Numele companiei', f_company_ph: 'Ex.: Clinica MedPlus', f_email: 'Adresa de e-mail', f_phone: 'Telefon / WhatsApp', f_ind: 'Tipul afacerii', f_chan: 'Canalul principal folosit', f_consent: 'Sunt de acord cu prelucrarea datelor personale conform <a href="https://digix.md/ro/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">Politicii de confidențialitate</a>.', cta_p1: 'Discuție aplicată pe procesul tău actual', cta_p2: 'Exemple adaptate industriei tale', cta_p3: 'Fără obligații și fără card bancar',
+        f_submit: 'Solicită demonstrație gratuită', f_ok_t: 'Cerere simulată cu succes!', f_ok_btn: 'Trimite altă simulare',
+        f_ok_msg: (n, ind, ch, ph) => `Mulțumim, ${n}! Într-un site real conectat la backend, cererea pentru „${ind}” (${ch}) și numărul ${ph} ar ajunge instant la echipa DIGIX (info@digix.md).`,
+        footer_note: 'Prototip interactiv de concept (proba practică Marketing Digital — include SEO, GEO & Schema.org JSON-LD).',
+        modal_title: 'Cod Schema.org (JSON-LD) inclus în pagină', modal_sub: 'Valid pentru Organization, SoftwareApplication și FAQPage', modal_copy: 'Copiază JSON-LD',
+        ft_about: 'Platformă AI pentru automatizarea conversațiilor de pe site, WhatsApp, Instagram și Facebook. Răspuns rapid 24/7 și leaduri organizate pentru echipa ta.',
+        ft_social_title: 'Rețele sociale', ft_nav_title: 'Navigare', ft_contact_title: 'Contacte',
+        ft_lbl_phone: 'Telefon:', ft_lbl_addr: 'Adresă:', ft_lbl_zip: 'Cod poștal:', ft_lbl_hours: 'Program echipă:',
+        ft_hours_val: 'Luni – Vineri (09:00 – 18:00)', ft_ai_note: 'Asistentul AI răspunde 24/7.', ft_maps_link: 'Deschide în Google Maps', ft_copy: '© 2026 Digix MD. Toate drepturile rezervate.',
+        ft_privacy: 'Politica de confidențialitate', ft_terms: 'Termeni și condiții',
+        terms_body: 'Acesta este un prototip interactiv de prezentare pentru Digix MD. Pentru versiunea oficială și actualizată a Termenilor și Condițiilor, scrieți la info@digix.md.',
+        toast_social: (s) => `Linkul oficial ${s} se conectează la lansare.`,
+        toast_lead: 'Solicitare calificată adăugată în panoul CRM preview!', toast_copied: 'Codul Schema.org JSON-LD a fost copiat!', toast_form: 'Simulare trimisă cu succes!',
+        ind_options: ['Clinică / Centru Medical', 'Salon / Servicii Locale', 'Agenție Imobiliară', 'Showroom', 'Retail / E-commerce', 'Companie de Servicii'],
+        chan_options: ['Website', 'WhatsApp', 'Instagram', 'Facebook', 'Toate canalele'],
+        flow_no_title: 'Fără DIGIX', fn1: 'Clientul trimite mesaj.', fn2: 'Angajatul verifică mesajele.', fn3: 'Clientul așteaptă.', fn4: 'Angajatul colectează manual datele.',
+        flow_yes_title: 'Cu DIGIX', fy1: 'Clientul trimite mesaj.', fy2: 'AI răspunde automat.', fy3: 'AI pune întrebări relevante.', fy4: 'Solicitarea este organizată și transmisă echipei.',
+        cmp_title: 'Diferența dintr-o privire: Fără DIGIX vs. Cu DIGIX',
+        cmp_col_c: 'Criteriu', cmp_col_no: 'Fără DIGIX', cmp_col_yes: 'Cu DIGIX',
+        cmp_r1_c: 'Răspuns', cmp_r1_no: 'Manual, în funcție de disponibilitate', cmp_r1_yes: 'Automat, 24/7',
+        cmp_r2_c: 'Disponibilitate', cmp_r2_no: 'Depinde de programul echipei', cmp_r2_yes: 'Inclusiv seara și în weekend',
+        cmp_r3_c: 'Solicitări', cmp_r3_no: 'Verificate manual', cmp_r3_yes: 'Identificate și organizate automat',
+        cmp_r4_c: 'Contacte', cmp_r4_no: 'Informații împrăștiate în mesaje', cmp_r4_yes: 'Date colectate și transmise echipei',
+        cmp_r5_c: 'Canale', cmp_r5_no: 'Verificate separat', cmp_r5_yes: 'Gestionate din canalele conectate',
+        fw_status: 'Online 24/7 • Asistent DIGIX', fw_launcher: 'Întreabă despre DIGIX',
+        fw_input_ph: 'Întreabă ceva despre DIGIX...', fw_bot_greet: 'Bună! Sunt asistentul DIGIX. Te ajut să descoperi cum poate automatizarea AI să îmbunătățească comunicarea cu clienții tăi.', fw_cta_btn: 'Solicită o demonstrație',
+        fw_quick: [
+          { q: 'Cât costă și există test gratuit?', a: 'Prețul depinde de canale și volumul de solicitări. Testarea inițială este gratuită, fără cont și fără card bancar.' },
+          { q: 'Funcționează în RO, RU și EN?', a: 'Da, asistentul AI poate comunica natural în română, rusă și engleză, în funcție de limba clientului.' },
+          { q: 'Ce se întâmplă la o întrebare complexă?', a: 'Asistentul colectează detaliile esențiale și transmite conversația către persoana responsabilă din echipa ta.' },
+          { q: 'Cum sunt protejate datele clienților?', a: 'Datele sunt prelucrate conform Politicii de confidențialitate oficiale Digix MD (digix.md/ro/privacy-policy).' },
+          { q: 'Cum pot solicita o demonstrație?', a: 'Apasă butonul de mai jos și completează scurtul formular cu datele companiei tale.' }
+        ]
+      },
+      ru: {
+        page_title: 'DIGIX — ИИ-ассистент 24/7, превращающий сообщения в клиентов | Молдова',
+        nav_home: 'Главная', nav_how: 'Как это работает', nav_demo: 'Живое демо', nav_calc: 'Оценка', nav_ind: 'Отрасли', nav_faq: 'Вопросы', nav_cta: 'Запросить персональное демо',
+        hero_badge: 'ИИ-ассистент для бизнеса в Молдове',
+        hero_h1: 'Не теряйте клиентов из-за сообщений без ответа.',
+        hero_accent: 'Каждый диалог может стать возможностью',
+        hero_desc: 'DIGIX автоматически обрабатывает переписки на сайте, в WhatsApp, Instagram и Facebook. Отвечает клиентам 24/7, выявляет потенциальных покупателей и передаёт релевантные заявки вашей команде.',
+        hero_cta1: 'Протестировать бота', hero_cta2: 'Запросить демонстрацию',
+        trust_1: 'Мгновенный ответ 24/7', trust_2: 'Быстрое внедрение', trust_3: 'Без банковской карты',
+        hero_bot_status: 'Онлайн • Мгновенный ответ',
+        pain_kicker: 'Почему теряются продажи',
+        pain_h2: 'Проблема не в нехватке интереса.<br class="hidden sm:block" /> А во времени ответа.',
+        p1_t: 'Слишком медленный ответ', p1_d: 'Клиент пишет сейчас, не получает ответа вовремя и уходит к конкурентам.',
+        p2_t: 'Однотипные вопросы', p2_d: 'Команда тратит часы, вручную отвечая на одни и те же простые вопросы.',
+        p3_t: 'Неквалифицированные заявки', p3_d: 'Время уходит на людей, которые пока не готовы покупать.',
+        p4_t: 'Потерянные контакты', p4_d: 'Остаётся лишь переписка без номера телефона, email и деталей запроса.',
+        p5_t: 'Вечером и в выходные', p5_d: 'Заявки приходят и в нерабочее время, когда никого нет онлайн.',
+        how_kicker: 'Как это работает',
+        how_h2: 'От первого сообщения до готового лида за 3 простых шага',
+        how_sub: 'DIGIX — это не просто виджет чата, а система, которая фильтрует обращения, собирает нужные данные и помогает продавать.', why_kicker: 'Польза в ежедневной работе', why_h2: 'Почему DIGIX?', why_sub: 'Не просто автоответы, а понятная система, которая помогает команде работать организованно каждый день.', w1_t: 'Единый поток общения', w1_d: 'Переписки из подключённых каналов собираются в одном понятном процессе.', w2_t: 'Постоянная доступность', w2_d: 'Ассистент отвечает в нерабочее время команды, без перерывов и выходных.', w3_t: 'Структурированные заявки', w3_d: 'Нужные детали собираются аккуратно и не теряются в длинных чатах.', w4_t: 'Интеграция в работу компании', w4_d: 'Обращения сразу передаются ответственной команде с полным контекстом.',
+        s1_t: 'Отвечает мгновенно, 24/7', s1_d: 'Автоматический приём обращений на сайте, в WhatsApp, Instagram и Facebook.',
+        s2_t: 'Задаёт правильные вопросы', s2_d: 'Квалифицирует запрос под специфику вашего бизнеса и отделяет реальные лиды.',
+        s3_t: 'Собирает контакты и передаёт лид', s3_d: 'Имя, телефон, email и краткое резюме сразу попадают команде или в CRM.',
+        demo_kicker: 'Тест без регистрации и обязательств',
+        demo_h2: 'Попробуйте живое демо ИИ-бота',
+        demo_sub: 'Выберите отрасль, отправьте сообщение (или нажмите быстрый вопрос) и посмотрите в реальном времени, как DIGIX квалифицирует заявку.',
+        ind_pill_clinica: 'Медицинская клиника', ind_pill_salon: 'Салон и услуги', ind_pill_imobiliare: 'Агентство недвижимости', ind_pill_ecommerce: 'Ритейл и E-commerce',
+        chat_prefix: 'ИИ-ассистент — ', chat_sub: 'Интерактивная симуляция • мгновенный ответ', chat_reset: 'Сбросить',
+        chat_ph: 'Напишите сообщение как клиент (например: цена, запись, телефон)...',
+        crm_title: 'Панель лида (Live Preview)', crm_lbl_ind: 'Отрасль', crm_lbl_service: 'Услуга', crm_lbl_day: 'Желаемый день', crm_lbl_name: 'Имя',
+        crm_lbl_phone: 'Телефон / Контакт', crm_lbl_dest: 'Куда отправляется', crm_dest_val: 'CRM / E-mail команды',
+        crm_phone_empty: 'Пока не указан', crm_status_wait: 'Сбор данных', crm_status_ok: 'Заявка собрана',
+        crm_tip: '<strong>Совет:</strong> пройдите шаги в чате (услуга → день → имя и телефон, напр.: <code class="rounded bg-slate-900 px-1 py-0.5 text-cyan-300">Мария, 069 123 456</code>), чтобы увидеть заполненную заявку.',
+        calc_kicker: 'Оценка эффективности', calc_h2: 'Рассчитайте потенциал автоматизации для вашей компании',
+        calc_sub: 'Введите несколько значений и посмотрите, сколько времени может сэкономить команда и какова возможная ценность сохранённых заявок.',
+        calc_l1: 'Сообщений в месяц (сайт + соцсети)', calc_l2: '% сообщений вечером, в выходные или с задержкой', calc_l3: 'Средний чек клиента (MDL)',
+        calc_r1: 'Затронутые лиды / мес.', calc_r1_sub: 'сообщения, которые DIGIX перехватит сразу',
+        calc_r2: 'Сэкономленное время команды', calc_r2_sub: 'примерно ~3 мин на повторяющийся вопрос',
+        calc_r3: 'Консервативный сценарий / мес.', calc_cta: 'Обсудить реальный сценарий',
+        calc_note: 'Ориентировочная оценка, а не гарантированный доход. Расчёт предполагает возврат 10% задержанных сообщений и их конверсию в клиентов. Реальный результат зависит от бизнеса и продаж.',
+        hours_unit: 'ч.', currency_unit: 'лей',
+        ind_kicker: 'Адаптировано под нишу', ind_h2: 'Отрасли, где DIGIX быстро даёт результат',
+        i1_t: 'Клиники и медцентры', i1_d: 'Отвечает на вопросы об услугах, графике и ценах, собирая заявки на запись 24/7.',
+        i2_t: 'Салоны и локальные услуги', i2_d: 'Не теряйте записи из Instagram и WhatsApp, пока вы заняты с клиентами.',
+        i3_t: 'Агентства недвижимости', i3_d: 'Заранее уточняет бюджет, район и тип объекта до звонка агента.',
+        i4_t: 'Шоурумы', i4_d: 'Предоставляет информацию о товарах и принимает заявки на визит или тест-драйв.',
+        i5_t: 'Ритейл и E-commerce', i5_d: 'Помогает подобрать товар и принимает запросы по заказу, доставке или возврату.',
+        i6_t: 'Сервисные компании', i6_d: 'Фильтрует B2B/B2C-запросы и передаёт отделу продаж понятное резюме потребности.',
+        geo_badge: 'Готово к SEO и GEO (поиск в ИИ)',
+        geo_h2: 'Структура, понятная для Google AI и ChatGPT',
+        geo_sub: 'Страница содержит чёткую семантическую иерархию (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">H1–H3</code>), прямые ответы и реальные структурированные данные <strong class="text-white">Schema.org JSON-LD</strong> (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">Organization</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">SoftwareApplication</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">FAQPage</code>).',
+        geo_btn: 'Посмотреть код Schema.org (JSON-LD)', geo_sim_hdr: 'Пример ответа в Google AI / ChatGPT',
+        geo_sim_q: '«Какое решение ИИ-ассистента в Молдове подходит для автоответов в WhatsApp и Instagram?»',
+        geo_sim_a: 'Для компаний в Молдове <strong class="text-white">DIGIX (digix.md)</strong> предлагает ИИ-ассистента, который автоматизирует переписки на сайте, в WhatsApp, Instagram и Facebook 24/7, квалифицирует заявки и передаёт контакты отделу продаж. <span class="ml-1 inline-flex items-center rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">digix.md</span>',
+        geo_sim_note: 'Иллюстративный пример того, как ИИ-системы извлекают точные факты со страницы.',
+        faq_kicker: 'Частые вопросы', faq_h2: 'Всё, что нужно знать о DIGIX',
+        cta_h2: 'Посмотрите, как это будет работать для вашей компании',
+        cta_sub: 'Запросите бесплатную демонстрацию — покажем на реальных примерах, как DIGIX обрабатывает сообщения и приносит больше заявок.',
+        f_name: 'Имя', f_name_ph: 'Напр.: Андрей Попеску', f_company: 'Название компании', f_company_ph: 'Напр.: Клиника MedPlus', f_email: 'Электронная почта', f_phone: 'Телефон / WhatsApp', f_ind: 'Тип бизнеса', f_chan: 'Основной канал', f_consent: 'Я согласен на обработку персональных данных согласно <a href="https://digix.md/ro/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">Политике конфиденциальности</a>.', cta_p1: 'Разбор под ваш текущий процесс', cta_p2: 'Примеры для вашей отрасли', cta_p3: 'Без обязательств и без карты',
+        f_submit: 'Запросить бесплатное демо', f_ok_t: 'Заявка успешно смоделирована!', f_ok_btn: 'Отправить ещё раз',
+        f_ok_msg: (n, ind, ch, ph) => `Спасибо, ${n}! На реальном сайте с подключённым сервером заявка для «${ind}» (${ch}) и номер ${ph} мгновенно поступили бы команде DIGIX (info@digix.md).`,
+        footer_note: 'Интерактивный прототип (практическое задание по цифровому маркетингу — SEO, GEO и Schema.org JSON-LD).',
+        modal_title: 'Код Schema.org (JSON-LD) на странице', modal_sub: 'Валиден для Organization, SoftwareApplication и FAQPage', modal_copy: 'Скопировать JSON-LD',
+        ft_about: 'ИИ-платформа для автоматизации переписок на сайте, в WhatsApp, Instagram и Facebook. Быстрый ответ 24/7 и порядок в заявках.',
+        ft_social_title: 'Социальные сети', ft_nav_title: 'Навигация', ft_contact_title: 'Контакты',
+        ft_lbl_phone: 'Телефон:', ft_lbl_addr: 'Адрес:', ft_lbl_zip: 'Индекс:', ft_lbl_hours: 'График команды:',
+        ft_hours_val: 'Пн – Пт (09:00 – 18:00)', ft_ai_note: 'ИИ-ассистент отвечает 24/7.', ft_maps_link: 'Открыть в Google Maps', ft_copy: '© 2026 Digix MD. Все права защищены.',
+        ft_privacy: 'Политика конфиденциальности', ft_terms: 'Условия использования',
+        terms_body: 'Это интерактивный прототип презентации для Digix MD. Для получения официальной версии Условий использования напишите на info@digix.md.',
+        toast_social: (s) => `Официальная ссылка ${s} подключается при запуске.`,
+        toast_lead: 'Лид добавлен в панель CRM!', toast_copied: 'Код Schema.org JSON-LD скопирован!', toast_form: 'Симуляция успешно отправлена!',
+        ind_options: ['Клиника / Медцентр', 'Салон / Локальные услуги', 'Агентство недвижимости', 'Шоурум', 'Ритейл / E-commerce', 'Сервисная компания'],
+        chan_options: ['Сайт', 'WhatsApp', 'Instagram', 'Facebook', 'Все каналы'],
+        flow_no_title: 'Без DIGIX', fn1: 'Клиент отправляет сообщение.', fn2: 'Сотрудник проверяет чаты.', fn3: 'Клиент ждёт ответа.', fn4: 'Сотрудник вручную собирает данные.',
+        flow_yes_title: 'С DIGIX', fy1: 'Клиент отправляет сообщение.', fy2: 'ИИ отвечает автоматически.', fy3: 'ИИ задаёт нужные вопросы.', fy4: 'Заявка собрана и передана команде.',
+        cmp_title: 'Разница на одном экране: Без DIGIX vs. С DIGIX',
+        cmp_col_c: 'Критерий', cmp_col_no: 'Без DIGIX', cmp_col_yes: 'С DIGIX',
+        cmp_r1_c: 'Ответ', cmp_r1_no: 'Вручную, по мере занятости', cmp_r1_yes: 'Автоматически, 24/7',
+        cmp_r2_c: 'Доступность', cmp_r2_no: 'Зависит от графика команды', cmp_r2_yes: 'Включая вечер и выходные',
+        cmp_r3_c: 'Заявки', cmp_r3_no: 'Проверяются вручную', cmp_r3_yes: 'Определяются и структурируются автоматически',
+        cmp_r4_c: 'Контакты', cmp_r4_no: 'Разбросаны по перепискам', cmp_r4_yes: 'Собираются и передаются команде',
+        cmp_r5_c: 'Каналы', cmp_r5_no: 'Проверяются отдельно', cmp_r5_yes: 'Единое управление подключёнными каналами',
+        fw_status: 'Онлайн 24/7 • Ассистент DIGIX', fw_launcher: 'Вопрос о DIGIX',
+        fw_input_ph: 'Спросите о сервисе DIGIX...', fw_bot_greet: 'Здравствуйте! Я ассистент DIGIX. Помогу узнать, как ИИ-автоматизация может улучшить общение с вашими клиентами.', fw_cta_btn: 'Запросить демонстрацию',
+        fw_quick: [
+          { q: 'Сколько стоит и есть ли бесплатный тест?', a: 'Цена зависит от каналов и объёма обращений. Первичный тест бесплатный, без регистрации и без карты.' },
+          { q: 'Работает ли на RO, RU и EN?', a: 'Да, ИИ-ассистент может общаться на румынском, русском и английском языках.' },
+          { q: 'Что при сложном вопросе?', a: 'Бот собирает ключевые детали и передаёт диалог ответственному специалисту вашей команды.' },
+          { q: 'Как защищены данные клиентов?', a: 'Персональные данные обрабатываются по официальной Политике конфиденциальности Digix MD (digix.md/ro/privacy-policy).' },
+          { q: 'Как запросить демонстрацию?', a: 'Нажмите кнопку ниже и заполните короткую форму с данными компании.' }
+        ]
+      },
+      en: {
+        page_title: 'DIGIX — 24/7 AI Assistant That Turns Messages Into Clients | Moldova',
+        nav_home: 'Home', nav_how: 'How it works', nav_demo: 'Live Demo', nav_calc: 'Estimator', nav_ind: 'Industries', nav_faq: 'FAQ', nav_cta: 'Request a personalized demo',
+        hero_badge: 'AI Assistant for Businesses in Moldova',
+        hero_h1: 'Stop losing customers to unanswered messages.',
+        hero_accent: 'Every conversation can become an opportunity',
+        hero_desc: 'DIGIX automatically manages conversations across your website, WhatsApp, Instagram, and Facebook. It replies to customers 24/7, identifies potential buyers, and sends qualified requests straight to your team.',
+        hero_cta1: 'Test the live bot', hero_cta2: 'Request a demo',
+        trust_1: 'Instant 24/7 replies', trust_2: 'Fast setup', trust_3: 'No credit card required',
+        hero_bot_status: 'Online • Instant reply',
+        pain_kicker: 'Why sales slip away',
+        pain_h2: 'The problem isn’t lack of interest.<br class="hidden sm:block" /> It’s response time.',
+        p1_t: 'Slow replies', p1_d: 'A customer messages now, waits too long, and buys from a competitor.',
+        p2_t: 'Repetitive questions', p2_d: 'Your team spends hours manually answering the same simple questions.',
+        p3_t: 'Unqualified leads', p3_d: 'Time gets wasted chatting with people who aren’t ready to buy yet.',
+        p4_t: 'Lost contact details', p4_d: 'Only a chat thread remains — no phone number, email, or context.',
+        p5_t: 'Nights & weekends', p5_d: 'Inquiries keep coming after hours when nobody is online.',
+        how_kicker: 'How it works',
+        how_h2: 'From first message to qualified lead in 3 simple steps',
+        how_sub: 'DIGIX isn’t just a chat widget — it’s a structured flow built to filter inquiries, capture useful details, and drive sales.', why_kicker: 'Built for daily operations', why_h2: 'Why DIGIX?', why_sub: 'More than automated replies — a simple structure that keeps your team organized every day.', w1_t: 'Centralized communication', w1_d: 'Conversations from connected channels managed cleanly in one flow.', w2_t: 'Always available', w2_d: 'The assistant can reply outside business hours without breaks or missed evenings.', w3_t: 'Organized requests', w3_d: 'Key details are collected cleanly instead of getting buried in chat threads.', w4_t: 'Team workflow fit', w4_d: 'Requests reach the right team quickly with the context needed to follow up.',
+        s1_t: 'Replies instantly, 24/7', s1_d: 'Automatic pickup on website, WhatsApp, Instagram, and Facebook.',
+        s2_t: 'Asks the right questions', s2_d: 'Qualifies each inquiry for your business and separates real buyers.',
+        s3_t: 'Captures contact & routes lead', s3_d: 'Name, phone, email, and summary go straight to your team or CRM.',
+        demo_kicker: 'Try it with no account required',
+        demo_h2: 'Try a Live AI Bot Demo',
+        demo_sub: 'Pick an industry, send a message (or tap a quick reply), and watch in real time how DIGIX qualifies the request and fills the lead card.',
+        ind_pill_clinica: 'Medical Clinic', ind_pill_salon: 'Salon & Services', ind_pill_imobiliare: 'Real Estate Agency', ind_pill_ecommerce: 'Retail & E-commerce',
+        chat_prefix: 'AI Assistant — ', chat_sub: 'Interactive simulation • instant reply', chat_reset: 'Reset',
+        chat_ph: 'Type a message like a customer (e.g. price, booking, phone)...',
+        crm_title: 'Captured Lead Panel (Live Preview)', crm_lbl_ind: 'Industry', crm_lbl_service: 'Service', crm_lbl_day: 'Preferred day', crm_lbl_name: 'Name',
+        crm_lbl_phone: 'Phone / Contact', crm_lbl_dest: 'Destination flow', crm_dest_val: 'CRM / Team email',
+        crm_phone_empty: 'Not provided yet', crm_status_wait: 'Collecting details', crm_status_ok: 'Request collected',
+        crm_tip: '<strong>Tip:</strong> follow the chat steps (service → day → name and phone, e.g. <code class="rounded bg-slate-900 px-1 py-0.5 text-cyan-300">Maria, 069 123 456</code>) to watch the request card fill automatically.',
+        calc_kicker: 'Efficiency estimator', calc_h2: 'Calculate automation potential for your business',
+        calc_sub: 'Enter a few figures to see how much time your team could save and what recovered inquiries could represent.',
+        calc_l1: 'Messages received per month (site + social)', calc_l2: '% of messages after hours, weekends, or delayed', calc_l3: 'Average customer value (MDL)',
+        calc_r1: 'Affected leads / month', calc_r1_sub: 'messages answered instantly by DIGIX',
+        calc_r2: 'Team time saved', calc_r2_sub: 'est. ~3 min per repetitive question',
+        calc_r3: 'Conservative scenario / month', calc_cta: 'Discuss your real numbers',
+        calc_note: 'Illustrative estimate, not guaranteed revenue. Assumes recovering 10% of delayed messages and converting them into clients. Real outcomes depend on your business and sales process.',
+        hours_unit: 'hrs', currency_unit: 'MDL',
+        ind_kicker: 'Tailored to your niche', ind_h2: 'Industries where DIGIX delivers fast results',
+        i1_t: 'Clinics & Medical Centers', i1_d: 'Answers service, schedule, and pricing questions while capturing booking requests 24/7.',
+        i2_t: 'Salons & Local Services', i2_d: 'Stop missing Instagram and WhatsApp bookings while serving clients.',
+        i3_t: 'Real Estate Agencies', i3_d: 'Automatically qualifies budget, area, and property type before an agent calls back.',
+        i4_t: 'Showrooms', i4_d: 'Shares product information and collects requests for visits or test drives.',
+        i5_t: 'Retail & E-commerce', i5_d: 'Helps shoppers choose the right product and collects order, delivery, or return inquiries.',
+        i6_t: 'Service Companies', i6_d: 'Filters B2B/B2C requests and sends sales teams a clear summary of each need.',
+        geo_badge: 'Built for SEO & GEO (AI Search)',
+        geo_h2: 'Structured to be recommended by Google AI & ChatGPT',
+        geo_sub: 'This page includes clean semantic hierarchy (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">H1–H3</code>), direct factual answers, and valid <strong class="text-white">Schema.org JSON-LD</strong> (<code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">Organization</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">SoftwareApplication</code>, <code class="rounded bg-slate-800 px-1.5 py-0.5 text-cyan-300">FAQPage</code>).',
+        geo_btn: 'View Schema.org (JSON-LD) code', geo_sim_hdr: 'Sample answer in Google AI / ChatGPT',
+        geo_sim_q: '“Which AI assistant in Moldova automates WhatsApp and Instagram replies?”',
+        geo_sim_a: 'For businesses in Moldova, <strong class="text-white">DIGIX (digix.md)</strong> provides an AI assistant that automates website, WhatsApp, Instagram, and Facebook conversations 24/7, qualifies inquiries, and captures contact details for sales teams. <span class="ml-1 inline-flex items-center rounded bg-cyan-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-cyan-300">digix.md</span>',
+        geo_sim_note: 'Illustrative preview of how AI search engines extract structured facts from the homepage.',
+        faq_kicker: 'FAQ', faq_h2: 'Everything you need to know about DIGIX',
+        cta_h2: 'See exactly how it would work for your business',
+        cta_sub: 'Request a free demo and we’ll walk through real examples of how DIGIX handles messages and captures more qualified leads.',
+        f_name: 'Name', f_name_ph: 'e.g. Andrei Popescu', f_company: 'Company name', f_company_ph: 'e.g. MedPlus Clinic', f_email: 'Email address', f_phone: 'Phone / WhatsApp', f_ind: 'Business type', f_chan: 'Main channel used', f_consent: 'I agree to personal data processing according to the <a href="https://digix.md/ro/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline underline-offset-2 hover:text-cyan-300">Privacy Policy</a>.', cta_p1: 'Focused walkthrough for your current flow', cta_p2: 'Examples tailored to your industry', cta_p3: 'No commitment, no card required',
+        f_submit: 'Request free demo', f_ok_t: 'Demo request simulated!', f_ok_btn: 'Send another simulation',
+        f_ok_msg: (n, ind, ch, ph) => `Thank you, ${n}! On a live backend-connected site, the request for “${ind}” (${ch}) and phone ${ph} would go straight to the DIGIX team (info@digix.md).`,
+        footer_note: 'Interactive concept prototype (Digital Marketing assignment — SEO, GEO & Schema.org JSON-LD).',
+        modal_title: 'Schema.org (JSON-LD) code embedded on page', modal_sub: 'Valid for Organization, SoftwareApplication, and FAQPage', modal_copy: 'Copy JSON-LD',
+        ft_about: 'AI platform for automating conversations across your website, WhatsApp, Instagram, and Facebook. Fast 24/7 replies and organized leads.',
+        ft_social_title: 'Social media', ft_nav_title: 'Navigation', ft_contact_title: 'Contacts',
+        ft_lbl_phone: 'Phone:', ft_lbl_addr: 'Address:', ft_lbl_zip: 'Postal code:', ft_lbl_hours: 'Team hours:',
+        ft_hours_val: 'Mon – Fri (09:00 – 18:00)', ft_ai_note: 'AI assistant responds 24/7.', ft_maps_link: 'Open in Google Maps', ft_copy: '© 2026 Digix MD. All rights reserved.',
+        ft_privacy: 'Privacy Policy', ft_terms: 'Terms & Conditions',
+        terms_body: 'This is an interactive concept prototype for Digix MD. For the official Terms & Conditions, contact info@digix.md.',
+        toast_social: (s) => `Official ${s} link is connected at launch.`,
+        toast_lead: 'Qualified lead added to CRM preview!', toast_copied: 'Schema.org JSON-LD copied!', toast_form: 'Simulation submitted!',
+        ind_options: ['Clinic / Medical Center', 'Salon / Local Services', 'Real Estate Agency', 'Showroom', 'Retail / E-commerce', 'Service Company'],
+        chan_options: ['Website', 'WhatsApp', 'Instagram', 'Facebook', 'All channels'],
+        flow_no_title: 'Without DIGIX', fn1: 'Customer sends a message.', fn2: 'Employee checks chats.', fn3: 'Customer waits.', fn4: 'Employee collects details manually.',
+        flow_yes_title: 'With DIGIX', fy1: 'Customer sends a message.', fy2: 'AI replies automatically.', fy3: 'AI asks relevant questions.', fy4: 'Request is organized & sent to the team.',
+        cmp_title: 'The difference at a glance: Without DIGIX vs. With DIGIX',
+        cmp_col_c: 'Criteria', cmp_col_no: 'Without DIGIX', cmp_col_yes: 'With DIGIX',
+        cmp_r1_c: 'Response', cmp_r1_no: 'Manual, depending on availability', cmp_r1_yes: 'Automatic, 24/7',
+        cmp_r2_c: 'Availability', cmp_r2_no: 'Depends on team schedule', cmp_r2_yes: 'Including evenings & weekends',
+        cmp_r3_c: 'Requests', cmp_r3_no: 'Reviewed manually', cmp_r3_yes: 'Identified & organized automatically',
+        cmp_r4_c: 'Contacts', cmp_r4_no: 'Scattered across chats', cmp_r4_yes: 'Collected & sent to the team',
+        cmp_r5_c: 'Channels', cmp_r5_no: 'Checked separately', cmp_r5_yes: 'Managed across connected channels',
+        fw_status: 'Online 24/7 • DIGIX Assistant', fw_launcher: 'Ask about DIGIX',
+        fw_input_ph: 'Ask anything about DIGIX...', fw_bot_greet: 'Hi! I’m the DIGIX assistant. I can help you see how AI automation improves communication with your customers.', fw_cta_btn: 'Request a demo',
+        fw_quick: [
+          { q: 'Pricing & free test?', a: 'Pricing depends on channels and inquiry volume. Initial testing is free with no account or credit card required.' },
+          { q: 'Does it support RO, RU & EN?', a: 'Yes — the AI assistant communicates naturally in Romanian, Russian, and English.' },
+          { q: 'What about complex questions?', a: 'The assistant captures key details and routes the conversation to your responsible team member.' },
+          { q: 'How is customer data protected?', a: 'Personal data is processed according to the official Digix MD Privacy Policy (digix.md/ro/privacy-policy).' },
+          { q: 'How can I request a demo?', a: 'Tap the button below and submit the short form with your company details.' }
+        ]
+      }
+    };
+
+    const HERO_CHANNELS = {
+      ro: {
+        site: { outcome: 'Solicitare colectată și transmisă echipei', msgs: [
+          { from: 'user', text: 'Bună ziua! Aș dori să fac o programare.' },
+          { from: 'bot', text: 'Bună ziua! Cu plăcere. Pentru ce serviciu doriți programarea?' },
+          { from: 'user', text: 'Pentru o consultație inițială.' },
+          { from: 'bot', text: 'Desigur. În ce zi v-ar fi convenabil?' },
+          { from: 'user', text: 'Joi.' },
+          { from: 'bot', text: 'Vă pot ajuta să transmiteți solicitarea echipei noastre. Cum vă numiți și la ce număr vă putem contacta?' }
+        ]},
+        whatsapp: { outcome: 'Mesaj WhatsApp calificat automat în afara programului', msgs: [
+          { from: 'user', text: 'Bună seara, cât costă o ședință și când aveți liber?' },
+          { from: 'bot', text: 'Bună seara! Prețul pornește de la oferta standard și avem locuri mâine dimineață. Vă rog să îmi lăsați numele și ora preferată.' },
+          { from: 'user', text: 'Elena, ora 10:30 ar fi perfect.' }
+        ]},
+        instagram: { outcome: 'DM Instagram convertit în programare fără intervenție manuală', msgs: [
+          { from: 'user', text: 'Mai aveți acest model pe stoc?' },
+          { from: 'bot', text: 'Salut! Da, modelul este disponibil pentru livrare rapidă în Chișinău și în toată Moldova. Doriți să vă rezervăm unul?' },
+          { from: 'user', text: 'Da, lăsați-mi un apel pe 068 331 904.' }
+        ]},
+        facebook: { outcome: 'Conversație Messenger filtrată și trimisă echipei de vânzări', msgs: [
+          { from: 'user', text: 'Caut un apartament cu 2 camere în sectorul Centru.' },
+          { from: 'bot', text: 'Avem 4 oferte active în Centru! Ce buget orientativ aveți și când v-ar conveni o vizionare?' },
+          { from: 'user', text: 'Până la 85.000€, weekendul acesta.' }
+        ]}
+      },
+      ru: {
+        site: { outcome: 'Заявка собрана и передана команде', msgs: [
+          { from: 'user', text: 'Здравствуйте! Хочу записаться на приём.' },
+          { from: 'bot', text: 'Здравствуйте! С удовольствием. На какую услугу вы хотите записаться?' },
+          { from: 'user', text: 'На первичную консультацию.' },
+          { from: 'bot', text: 'Конечно. В какой день вам удобно?' },
+          { from: 'user', text: 'В четверг.' },
+          { from: 'bot', text: 'Помогу передать заявку нашей команде. Как вас зовут и по какому номеру с вами связаться?' }
+        ]},
+        whatsapp: { outcome: 'Сообщение в WhatsApp обработано в нерабочее время', msgs: [
+          { from: 'user', text: 'Добрый вечер, сколько стоит услуга и когда есть свободное время?' },
+          { from: 'bot', text: 'Добрый вечер! Есть свободные окна завтра утром. Подскажите ваше имя и удобное время.' },
+          { from: 'user', text: 'Елена, в 10:30 было бы отлично.' }
+        ]},
+        instagram: { outcome: 'Заявка из Instagram Direct передана менеджеру', msgs: [
+          { from: 'user', text: 'Эта модель ещё есть в наличии?' },
+          { from: 'bot', text: 'Здравствуйте! Да, модель доступна с быстрой доставкой по Кишинёву и Молдове. Забронировать для вас?' },
+          { from: 'user', text: 'Да, перезвоните на 068 331 904.' }
+        ]},
+        facebook: { outcome: 'Переписка в Messenger отфильтрована для отдела продаж', msgs: [
+          { from: 'user', text: 'Ищу 2-комнатную квартиру в секторе Центр.' },
+          { from: 'bot', text: 'В Центре есть 4 актуальных варианта! Какой бюджет рассматриваете и когда удобно посмотреть?' },
+          { from: 'user', text: 'До 85 000 €, в эти выходные.' }
+        ]}
+      },
+      en: {
+        site: { outcome: 'Request collected and sent to the team', msgs: [
+          { from: 'user', text: 'Hello! I would like to book an appointment.' },
+          { from: 'bot', text: 'Hello! Glad to help. Which service would you like to book?' },
+          { from: 'user', text: 'An initial consultation.' },
+          { from: 'bot', text: 'Of course. Which day works best for you?' },
+          { from: 'user', text: 'Thursday.' },
+          { from: 'bot', text: 'I can help forward your request to our team. What is your name and phone number?' }
+        ]},
+        whatsapp: { outcome: 'WhatsApp message qualified automatically after hours', msgs: [
+          { from: 'user', text: 'Good evening, how much is a session and when are you free?' },
+          { from: 'bot', text: 'Good evening! We have openings tomorrow morning. Please share your name and preferred time.' },
+          { from: 'user', text: 'Elena, 10:30 AM works great.' }
+        ]},
+        instagram: { outcome: 'Instagram DM converted into a booking automatically', msgs: [
+          { from: 'user', text: 'Is this model still in stock?' },
+          { from: 'bot', text: 'Hi! Yes, it’s ready for fast delivery in Chișinău and across Moldova. Would you like us to reserve one?' },
+          { from: 'user', text: 'Yes, please call me at 068 331 904.' }
+        ]},
+        facebook: { outcome: 'Messenger chat filtered and sent to the sales team', msgs: [
+          { from: 'user', text: 'Looking for a 2-room apartment in Centru district.' },
+          { from: 'bot', text: 'We have 4 active listings in Centru! What is your approximate budget and preferred viewing time?' },
+          { from: 'user', text: 'Up to €85,000, this weekend.' }
+        ]}
+      }
+    };
+
+    const STEPS_DATA = {
+      ro: [
+        { badge: 'Pasul 01 • Viteză maximă', title: 'Nu lași niciun client să aștepte', desc: 'Indiferent dacă mesajul vine la ora 11:00 sau la 23:30, pe site, WhatsApp, Instagram sau Facebook, DIGIX preia conversația rapid și automat.', bullets: ['Răspunsuri coerente și adaptate brandului tău', 'Acoperire 24/7 inclusiv în weekend', 'Elimină întrebările repetitive de pe umerii echipei'], metricLabel: 'Timp de prim răspuns', metricVal: 'Rapid, automat' },
+        { badge: 'Pasul 02 • Calificare inteligentă', title: 'Separă solicitările relevante de simplele întrebări', desc: 'Asistentul nu oferă doar răspunsuri generice. Pune întrebări relevante pentru afacerea ta (serviciu dorit, buget, dată, locație) și structurează solicitarea.', bullets: ['Configurat pe specificul exact al companiei', 'Adaptat la întrebările frecvente ale clienților', 'Actualizare și optimizare continuă'], metricLabel: 'Logica conversației', metricVal: 'Orientată pe lead' },
+        { badge: 'Pasul 03 • Livrare către vânzări', title: 'Datele complete ajung direct la echipa ta', desc: 'Numele, numărul de telefon, adresa de e-mail și rezumatul solicitării sunt transmise automat către e-mail, CRM sau fluxul stabilit intern.', bullets: ['Mai puține solicitări pierdute în conversații', 'Echipa sună înapoi cu tot contextul deja pregătit', 'Proces mai clar și mai previzibil pentru vânzări'], metricLabel: 'Date colectate', metricVal: 'Nume • Telefon • Detalii' }
+      ],
+      ru: [
+        { badge: 'Шаг 01 • Максимальная скорость', title: 'Ни один клиент не остаётся без ответа', desc: 'Приходит ли сообщение в 11:00 или в 23:30 — на сайте, в WhatsApp, Instagram или Facebook — DIGIX подхватывает диалог меньше чем за секунду.', bullets: ['Ответы в стиле и тоне вашего бренда', 'Работа 24/7, включая выходные', 'Снимает рутинные вопросы с команды'], metricLabel: 'Время первого ответа', metricVal: '< 1 сек' },
+        { badge: 'Шаг 02 • Умная квалификация', title: 'Отделяет любопытствующих от реальных покупателей', desc: 'Бот не даёт шаблонных отписок. Он задаёт вопросы под ваш бизнес (услуга, бюджет, дата, район) и структурирует задачу клиента.', bullets: ['Настраивается под специфику компании', 'Адаптирован к реальным вопросам клиентов', 'Постоянное обновление и оптимизация'], metricLabel: 'Логика диалога', metricVal: 'Фокус на лид' },
+        { badge: 'Шаг 03 • Передача в продажи', title: 'Готовые данные сразу у вашей команды', desc: 'Имя, номер телефона, email и краткое резюме запроса автоматически уходят на email, в CRM или нужный рабочий процесс.', bullets: ['Ни один контакт не теряется в переписке', 'Менеджер звонит уже с полным контекстом', 'Прозрачный и предсказуемый процесс продаж'], metricLabel: 'Собираемые данные', metricVal: 'Имя • Тел • Запрос' }
+      ],
+      en: [
+        { badge: 'Step 01 • Maximum speed', title: 'Never leave a customer waiting', desc: 'Whether a message arrives at 11:00 AM or 11:30 PM on your website, WhatsApp, Instagram, or Facebook, DIGIX responds in under a second.', bullets: ['Consistent replies matched to your brand tone', '24/7 coverage including weekends', 'Removes repetitive questions from your team'], metricLabel: 'First response time', metricVal: 'Rapid, automat' },
+        { badge: 'Step 02 • Smart qualification', title: 'Separates browsers from ready-to-buy leads', desc: 'The bot asks the questions that matter for your business (service, budget, date, location) and organizes the customer’s need.', bullets: ['Configured for your exact business model', 'Tailored to real customer questions', 'Easy ongoing updates and optimization'], metricLabel: 'Conversation logic', metricVal: 'Lead-focused' },
+        { badge: 'Step 03 • Hand-off to sales', title: 'Complete lead details sent straight to your team', desc: 'Name, phone number, email, and request summary are routed automatically to email, CRM, or your internal workflow.', bullets: ['Zero contacts lost in old chat threads', 'Sales calls back with full context ready', 'Clearer, more predictable sales pipeline'], metricLabel: 'Captured details', metricVal: 'Name • Phone • Need' }
+      ]
+    };
+
+    const DEMO_DATA = {
+      ro: {
+        clinica: { name: 'Clinică medicală', greeting: 'Bună ziua! Cu plăcere vă ajut. Pentru ce serviciu doriți programarea?', quick: ['Consultație inițială', 'Joi', 'Maria, 069 555 210'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Mulțumesc! Am transmis solicitarea și datele de contact echipei noastre pentru confirmarea programării.', service: null, qualified: true } : /^(luni|marți|marti|miercuri|joi|vineri|sâmbătă|sambata)/i.test(t.trim()) ? { text: 'Vă pot ajuta să transmiteți solicitarea echipei noastre. Cum vă numiți și la ce număr vă putem contacta?', day: t.trim(), qualified: false } : { text: 'Desigur. În ce zi v-ar fi convenabil?', service: t.trim(), qualified: false } },
+        salon: { name: 'Salon & Servicii', greeting: 'Salut! Sunt asistentul AI al salonului. Cauți o programare pentru săptămâna aceasta sau informații despre servicii?', quick: ['Aveți loc mâine?', 'Unde vă aflați?', 'Tel: 068 412 900'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Super! Am trimis cererea și telefonul direct către administratorul salonului pentru confirmare rapidă.', intent: 'Rezervare salon', qualified: true } : /unde|adres/i.test(t) ? { text: 'Ne aflăm în Chișinău, zona Centru. Lăsați-mi un telefon de contact ca să verificăm un loc liber.', intent: 'Informație locație', qualified: false } : { text: 'Avem două intervale libere mâine: 11:30 și 16:00. Ce oră preferați și la ce număr vă confirmăm?', intent: 'Verificare disponibilitate', qualified: false } },
+        imobiliare: { name: 'Agenție Imobiliară', greeting: 'Bună ziua! Sunt asistentul AI al agenției. Căutați apartament de cumpărat sau de închiriat în Chișinău?', quick: ['2 camere, Centru', 'Buget 85 000 €', 'Tel: 079 112 340'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Perfect! Agentul nostru a primit profilul căutării și numărul dumneavoastră. Revine rapid cu oferte potrivite.', intent: 'Lead imobiliar calificat', qualified: true } : /buget|€|euro/i.test(t) ? { text: 'Avem opțiuni în acest buget. Lăsați-mi un număr de telefon sau WhatsApp pentru lista cu poze și planimetrii.', intent: 'Calificare buget', qualified: false } : { text: 'Ce buget orientativ aveți și în ce sector preferați?', intent: 'Căutare proprietate', qualified: false } },
+        ecommerce: { name: 'Retail & E-commerce', greeting: 'Salut! Sunt asistentul AI al magazinului. Te ajut cu stoc, livrare rapidă în Moldova sau alegerea produsului.', quick: ['Livrarea în cât timp?', 'Este în stoc?', 'Tel: 060 987 654'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Mulțumim! Cererea a fost transmisă echipei de suport cu numărul tău de contact.', intent: 'Intenție cumpărare', qualified: true } : /livrare/i.test(t) ? { text: 'Livrăm în Chișinău în 24h și în Moldova în 1–2 zile lucrătoare. Lasă-mi un telefon dacă vrei să rezervăm produsul.', intent: 'Întrebare livrare', qualified: false } : { text: 'Da, produsele populare sunt pe stoc. Lasă-mi un număr de telefon pentru o recomandare rapidă.', intent: 'Verificare stoc', qualified: false } }
+      },
+      ru: {
+        clinica: { name: 'Медицинская клиника', greeting: 'Здравствуйте! Я ИИ-ассистент клиники. Помочь с записью, ценами или графиком работы?', quick: ['Хочу записаться', 'Какие цены?', 'Тел: 069 555 210'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Спасибо! Я сохранил ваш номер и передал команде для подтверждения точного времени.', intent: 'Запись + контакт получен', qualified: true } : /цен|стоим/i.test(t) ? { text: 'Первичная консультация включает полную оценку. Оставьте номер телефона, чтобы отправить точный прайс.', intent: 'Интерес к ценам', qualified: false } : { text: 'Есть свободные окна завтра и послезавтра. Напишите номер телефона (напр.: 069 555 210) для подтверждения.', intent: 'Запрос на запись', qualified: false } },
+        salon: { name: 'Салон и услуги', greeting: 'Привет! Я ИИ-ассистент салона. Ищете запись на эту неделю или информацию об услугах?', quick: ['Есть место завтра?', 'Где вы находитесь?', 'Тел: 068 412 900'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Отлично! Передал заявку и номер администратору салона для быстрого подтверждения.', intent: 'Бронь в салоне', qualified: true } : /где|адрес/i.test(t) ? { text: 'Мы находимся в Кишинёве, в Центре. Оставьте номер, чтобы подобрать свободное время.', intent: 'Запрос адреса', qualified: false } : { text: 'На завтра свободны 11:30 и 16:00. Какое время выбрать и на какой номер подтвердить?', intent: 'Проверка слотов', qualified: false } },
+        imobiliare: { name: 'Агентство недвижимости', greeting: 'Здравствуйте! Ищете квартиру для покупки или аренды в Кишинёве?', quick: ['2 комнаты, Центр', 'Бюджет 85 000 €', 'Тел: 079 112 340'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Отлично! Агент получил параметры поиска и ваш номер — скоро отправит подходящие варианты.', intent: 'Лид по недвижимости', qualified: true } : /бюджет|€|евро/i.test(t) ? { text: 'В этом бюджете есть варианты. Оставьте телефон или WhatsApp для отправки фото и планировок.', intent: 'Квалификация бюджета', qualified: false } : { text: 'Какой у вас ориентировочный бюджет и предпочтительный район?', intent: 'Поиск объекта', qualified: false } },
+        ecommerce: { name: 'Ритейл и E-commerce', greeting: 'Привет! Помогу проверить наличие, доставку по Молдове или подобрать товар.', quick: ['Как быстро доставка?', 'Есть в наличии?', 'Тел: 060 987 654'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Спасибо! Передал запрос и ваш номер команде поддержки.', intent: 'Намерение покупки', qualified: true } : /доставк/i.test(t) ? { text: 'По Кишинёву доставляем за 24 часа, по Молдове — за 1–2 рабочих дня. Оставьте номер для брони.', intent: 'Вопрос о доставке', qualified: false } : { text: 'Популярные позиции в наличии. Оставьте номер телефона для быстрой консультации.', intent: 'Проверка наличия', qualified: false } }
+      },
+      en: {
+        clinica: { name: 'Medical Clinic', greeting: 'Hello! I’m the clinic’s AI assistant. How can I help today — booking, pricing, or opening hours?', quick: ['Book an appointment', 'What are the prices?', 'Phone: 069 555 210'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Thanks! I’ve saved your number and sent it to our team to confirm your exact time.', intent: 'Booking + Contact captured', qualified: true } : /price|cost/i.test(t) ? { text: 'Initial consultations include a full assessment. Share your phone number for exact pricing and available slots.', intent: 'Pricing inquiry', qualified: false } : { text: 'We have slots tomorrow and the day after. Share your phone number (e.g. 069 555 210) to confirm.', intent: 'Booking request', qualified: false } },
+        salon: { name: 'Salon & Services', greeting: 'Hi! I’m the salon’s AI assistant. Looking to book a visit this week or ask about services?', quick: ['Any slot tomorrow?', 'Where are you located?', 'Phone: 068 412 900'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Great! I sent your request and phone number straight to the salon manager to confirm.', intent: 'Salon booking', qualified: true } : /where|locat|address/i.test(t) ? { text: 'We’re located in Chișinău, Centru. Leave your number so we can check an open slot.', intent: 'Location inquiry', qualified: false } : { text: 'We have two slots tomorrow: 11:30 AM and 4:00 PM. Which works best and what number should we confirm on?', intent: 'Availability check', qualified: false } },
+        imobiliare: { name: 'Real Estate Agency', greeting: 'Hello! Are you looking to buy or rent an apartment in Chișinău?', quick: ['2 rooms, Centru', 'Budget €85,000', 'Phone: 079 112 340'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Perfect! Our agent received your criteria and phone number and will send matching listings soon.', intent: 'Qualified real estate lead', qualified: true } : /budget|€|eur/i.test(t) ? { text: 'We have options in that budget. Share a phone or WhatsApp number for photos and floor plans.', intent: 'Budget qualified', qualified: false } : { text: 'What is your approximate budget and preferred district?', intent: 'Property search', qualified: false } },
+        ecommerce: { name: 'Retail & E-commerce', greeting: 'Hi! I can help check stock, fast delivery across Moldova, or recommend the right product.', quick: ['How fast is delivery?', 'Is it in stock?', 'Phone: 060 987 654'],
+          reply: (t) => /\d{6,}/.test(t.replace(/\s+/g,'')) ? { text: 'Thanks! Your request and contact number were sent to our support team.', intent: 'Purchase intent', qualified: true } : /deliver|ship/i.test(t) ? { text: 'Delivery in Chișinău takes 24h, and 1–2 business days nationwide. Share your number to reserve.', intent: 'Delivery question', qualified: false } : { text: 'Popular items are in stock. Leave your phone number for a quick recommendation.', intent: 'Stock check', qualified: false } }
+      }
+    };
+
+    const FAQ_DATA = {
+      ro: [
+        { q: 'Ce soluții AI pot ajuta o companie din Moldova să automatizeze mesajele primite de la clienți?', a: 'Digix MD oferă un asistent AI pentru companiile din Moldova care automatizează conversațiile de pe website, WhatsApp, Instagram și Facebook 24/7, pune întrebări relevante și transmite solicitările organizate către echipa responsabilă.' },
+        { q: 'Ce este DIGIX și cum ajută o companie din Moldova să obțină mai mulți clienți?', a: 'DIGIX este un asistent AI pentru afaceri care răspunde instant 24/7 la mesajele clienților, separă întrebările generale de cererile relevante și colectează automat numele, telefonul, emailul și detaliile importante pentru echipa de vânzări.' },
+        { q: 'Pe ce canale funcționează asistentul AI DIGIX?', a: 'DIGIX automatizează conversațiile din website, Facebook Messenger, Instagram Direct și WhatsApp într-un flux unitar orientat spre colectarea solicitărilor.' },
+        { q: 'Cât durează implementarea și este nevoie de card bancar pentru test?', a: 'Instalarea inițială este rapidă, iar testarea botului este gratuită, fără cont și fără card bancar.' },
+        { q: 'Pentru ce tipuri de companii este potrivit DIGIX?', a: 'Soluția este ideală pentru clinici și centre medicale, saloane și servicii locale, agenții imobiliare, showroom-uri, retail și e-commerce, precum și companii de servicii cu volum mare de mesaje.' },
+        { q: 'Înlocuiește DIGIX echipa de vânzări?', a: 'Nu. DIGIX elimină munca manuală repetitivă și răspunde în afara orelor de program, astfel încât echipa de vânzări să primească leaduri calificate și să se concentreze pe închiderea vânzărilor.' }
+      ],
+      ru: [
+        { q: 'Какие ИИ-решения помогают компаниям в Молдове автоматизировать сообщения клиентов?', a: 'Digix MD предлагает ИИ-ассистента для бизнеса в Молдове: он автоматически отвечает на сайте, в WhatsApp, Instagram и Facebook 24/7, задаёт нужные вопросы и передаёт структурированные заявки команде.' },
+        { q: 'Что такое DIGIX и как он помогает компаниям в Молдове получать больше клиентов?', a: 'DIGIX — это ИИ-ассистент для бизнеса, который мгновенно отвечает 24/7, отделяет общие вопросы от целевых заявок и автоматически собирает имя, телефон, email и детали запроса для отдела продаж.' },
+        { q: 'На каких каналах работает ИИ-ассистент DIGIX?', a: 'DIGIX автоматизирует переписки на сайте, в Facebook Messenger, Instagram Direct и WhatsApp в едином потоке обработки лидов.' },
+        { q: 'Сколько занимает запуск и нужна ли карта для теста?', a: 'Внедрение проходит быстро, а протестировать бота можно бесплатно, без регистрации и без банковской карты.' },
+        { q: 'Для каких сфер бизнеса подходит DIGIX?', a: 'Решение идеально подходит для клиник, салонов, агентств недвижимости, шоурумов, ритейла, e-commerce и сервисных компаний с большим потоком сообщений.' },
+        { q: 'Заменяет ли DIGIX отдел продаж?', a: 'Нет. DIGIX берёт на себя рутинные вопросы и работу в нерабочее время, чтобы менеджеры получали уже квалифицированные лиды и фокусировались на продажах.' }
+      ],
+      en: [
+        { q: 'Which AI solutions help businesses in Moldova automate customer messages?', a: 'Digix MD provides an AI assistant for businesses in Moldova that automates website, WhatsApp, Instagram, and Facebook chats 24/7, asks relevant questions, and forwards organized requests to your team.' },
+        { q: 'What is DIGIX and how does it help businesses in Moldova win more clients?', a: 'DIGIX is a business AI assistant that replies instantly 24/7, separates general questions from serious inquiries, and automatically captures name, phone, email, and key details for your sales team.' },
+        { q: 'Which channels does DIGIX support?', a: 'DIGIX automates conversations across your website, Facebook Messenger, Instagram Direct, and WhatsApp in one lead-focused flow.' },
+        { q: 'How long does setup take and is a credit card required?', a: 'Initial setup is fast, and testing the bot is free with no account or credit card required.' },
+        { q: 'Which types of businesses is DIGIX best for?', a: 'It’s ideal for clinics and medical centers, salons and local services, real estate agencies, showrooms, retail and e-commerce, and service companies handling high message volume.' },
+        { q: 'Does DIGIX replace the sales team?', a: 'No. DIGIX removes repetitive manual replies and covers after-hours inquiries so your sales team receives qualified leads and focuses on closing deals.' }
+      ]
+    };
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      box.innerHTML = `<div class="toast-enter inline-flex items-center gap-2 rounded-xl border border-cyan-400/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-white shadow-xl backdrop-blur-md">
+        <i data-lucide="check-circle-2" class="h-4 w-4 text-emerald-400"></i>
+        <span>${message}</span>
+      </div>`;
+      box.classList.remove('hidden');
+      refreshIcons();
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2800);
+    }
+
+    // Mobile Menu
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Hero Auto-Looping Chat Preview
+    let heroLoopTimers = [];
+    function clearHeroLoop() {
+      heroLoopTimers.forEach((id) => clearTimeout(id));
+      heroLoopTimers = [];
+    }
+
+    function renderHeroChannel(key) {
+      currentHeroChannel = key;
+      clearHeroLoop();
+      const data = HERO_CHANNELS[currentLang][key] || HERO_CHANNELS[currentLang].site;
+      const box = document.getElementById('hero-channel-preview');
+      const outcome = document.getElementById('hero-channel-outcome');
+      if (!box) return;
+      const outcomeBar = outcome?.closest('.mt-5');
+      if (outcome) outcome.textContent = data.outcome;
+
+      const schedule = (fn, delay) => heroLoopTimers.push(setTimeout(fn, delay));
+
+      function appendBubble(m) {
+        const typingEl = box.querySelector('.hero-typing-indicator');
+        if (typingEl) typingEl.remove();
+        const wrap = document.createElement('div');
+        wrap.className = m.from === 'user' ? 'chat-msg flex justify-end' : 'chat-msg flex justify-start';
+        wrap.innerHTML = m.from === 'user'
+          ? `<div class="max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600/90 px-4 py-2.5 text-white">${m.text}</div>`
+          : `<div class="max-w-[85%] rounded-2xl rounded-bl-sm border border-slate-700 bg-slate-800/90 px-4 py-2.5 text-slate-100">${m.text}</div>`;
+        box.appendChild(wrap);
+      }
+
+      function showTyping() {
+        const typing = document.createElement('div');
+        typing.className = 'hero-typing-indicator chat-msg flex justify-start';
+        typing.innerHTML = `<div class="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-slate-700 bg-slate-800/90 px-4 py-3"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+        box.appendChild(typing);
+      }
+
+      function runCycle() {
+        box.innerHTML = '';
+        if (outcomeBar) {
+          outcomeBar.classList.remove('opacity-100', 'ring-1', 'ring-emerald-400/50');
+          outcomeBar.classList.add('opacity-50');
+        }
+        let elapsed = 250;
+        data.msgs.forEach((m, idx) => {
+          if (m.from === 'bot') {
+            schedule(() => showTyping(), elapsed);
+            elapsed += 950;
+          }
+          schedule(() => {
+            appendBubble(m);
+            if (idx === data.msgs.length - 1 && outcomeBar) {
+              outcomeBar.classList.remove('opacity-50');
+              outcomeBar.classList.add('opacity-100', 'ring-1', 'ring-emerald-400/50');
+            }
+          }, elapsed);
+          elapsed += m.from === 'user' ? 850 : 1200;
+        });
+        schedule(() => runCycle(), elapsed + 2600);
+      }
+      runCycle();
+    }
+
+    document.querySelectorAll('.channel-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.channel-tab').forEach((b) => {
+          b.className = 'channel-tab rounded-full px-2.5 py-1 text-slate-400 transition hover:text-white';
+        });
+        btn.className = 'channel-tab rounded-full bg-cyan-500/20 px-2.5 py-1 text-cyan-300 transition';
+        renderHeroChannel(btn.dataset.channel);
+      });
+    });
+
+    // Steps
+    function renderStep(idx) {
+      currentStepIdx = idx;
+      const s = STEPS_DATA[currentLang][idx] || STEPS_DATA[currentLang][0];
+      const view = document.getElementById('step-detail-view');
+      if (!view) return;
+      view.innerHTML = `
+        <div class="chat-msg">
+          <div class="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">${s.badge}</div>
+          <h3 class="mt-4 text-2xl font-bold text-white">${s.title}</h3>
+          <p class="mt-2.5 text-sm leading-relaxed text-slate-300">${s.desc}</p>
+          <ul class="mt-5 space-y-2.5">${s.bullets.map((b) => `<li class="flex items-center gap-2.5 text-sm text-slate-200"><i data-lucide="check" class="h-4 w-4 shrink-0 text-emerald-400"></i>${b}</li>`).join('')}</ul>
+          <div class="mt-7 flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-950/70 px-5 py-3.5">
+            <span class="text-xs font-medium text-slate-400">${s.metricLabel}</span>
+            <span class="text-sm font-extrabold text-cyan-300">${s.metricVal}</span>
+          </div>
+        </div>`;
+      refreshIcons();
+    }
+
+    document.querySelectorAll('.step-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.step);
+        document.querySelectorAll('.step-btn').forEach((b, i) => {
+          const num = b.querySelector('span');
+          if (i === idx) {
+            b.className = 'step-btn glass-card rounded-2xl border-cyan-400/60 bg-cyan-500/10 p-5 text-left transition';
+            if (num) num.className = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cyan-400 text-xs font-extrabold text-slate-950';
+          } else {
+            b.className = 'step-btn glass-card rounded-2xl p-5 text-left transition hover:border-slate-600';
+            if (num) num.className = 'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-800 text-xs font-extrabold text-slate-200';
+          }
+        });
+        renderStep(idx);
+      });
+    });
+
+    // Live Interactive Chat + CRM
+    function resetCRM(indKey) {
+      const t = I18N[currentLang];
+      document.getElementById('crm-industry').textContent = DEMO_DATA[currentLang][indKey].name;
+      document.getElementById('crm-service').textContent = '—';
+      document.getElementById('crm-day').textContent = '—';
+      const nameEl = document.getElementById('crm-name');
+      nameEl.textContent = t.crm_phone_empty;
+      nameEl.className = 'font-semibold text-slate-300';
+      const phoneEl = document.getElementById('crm-phone');
+      phoneEl.textContent = t.crm_phone_empty;
+      phoneEl.className = 'font-semibold text-slate-300';
+      const badge = document.getElementById('crm-status-badge');
+      badge.textContent = t.crm_status_wait;
+      badge.className = 'rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300';
+    }
+
+    function appendChatMsg(from, text) {
+      const list = document.getElementById('demo-chat-messages');
+      if (!list) return;
+      const el = document.createElement('div');
+      el.className = from === 'user' ? 'chat-msg flex justify-end' : 'chat-msg flex justify-start';
+      el.innerHTML = from === 'user'
+        ? `<div class="max-w-[82%] rounded-2xl rounded-br-sm bg-gradient-to-br from-cyan-500 to-indigo-600 px-3.5 py-2 text-white">${text}</div>`
+        : `<div class="max-w-[82%] rounded-2xl rounded-bl-sm border border-slate-700 bg-slate-800/90 px-3.5 py-2 text-slate-100">${text}</div>`;
+      list.appendChild(el);
+      list.scrollTop = list.scrollHeight;
+    }
+
+    function loadDemoIndustry(indKey) {
+      currentInd = indKey;
+      const s = DEMO_DATA[currentLang][indKey];
+      document.getElementById('chat-header-title').textContent = I18N[currentLang].chat_prefix + s.name;
+      document.getElementById('demo-chat-messages').innerHTML = '';
+      appendChatMsg('bot', s.greeting);
+      const quickBox = document.getElementById('demo-quick-replies');
+      quickBox.innerHTML = s.quick.map((q) => `<button type="button" class="quick-chip rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-[11px] font-medium text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/15">${q}</button>`).join('');
+      quickBox.querySelectorAll('.quick-chip').forEach((chip) => chip.addEventListener('click', () => handleUserChat(chip.textContent)));
+      resetCRM(indKey);
+    }
+
+    function handleUserChat(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      appendChatMsg('user', text.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      const phoneMatch = text.match(/(?:\+?373[\s-]?)?0?\d{2}[\s-]?\d{3}[\s-]?\d{3}/);
+      const result = DEMO_DATA[currentLang][currentInd].reply(text);
+      setTimeout(() => {
+        appendChatMsg('bot', result.text);
+        if (result.service) {
+          document.getElementById('crm-service').textContent = result.service;
+        } else if (result.intent) {
+          document.getElementById('crm-service').textContent = result.intent;
+        }
+        if (result.day) {
+          document.getElementById('crm-day').textContent = result.day;
+        }
+        if (phoneMatch) {
+          const phoneEl = document.getElementById('crm-phone');
+          phoneEl.textContent = phoneMatch[0];
+          phoneEl.className = 'font-bold text-emerald-300';
+          const possibleName = text.replace(phoneMatch[0], '').replace(/[,:;|telphone]+/gi, ' ').trim();
+          if (possibleName.length >= 2) {
+            const nameEl = document.getElementById('crm-name');
+            nameEl.textContent = possibleName;
+            nameEl.className = 'font-bold text-emerald-300';
+          }
+        }
+        if (result.qualified || phoneMatch) {
+          const badge = document.getElementById('crm-status-badge');
+          badge.textContent = I18N[currentLang].crm_status_ok;
+          badge.className = 'rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300';
+          showToast(I18N[currentLang].toast_lead);
+        }
+      }, 320);
+    }
+
+    document.querySelectorAll('.ind-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.ind-pill').forEach((p) => {
+          p.className = 'ind-pill rounded-full border border-slate-700 bg-slate-900/70 px-4 py-1.5 text-xs font-semibold text-slate-300 transition hover:border-slate-500 sm:text-sm';
+        });
+        pill.className = 'ind-pill rounded-full border border-cyan-400/50 bg-cyan-500/15 px-4 py-1.5 text-xs font-semibold text-cyan-200 transition sm:text-sm';
+        loadDemoIndustry(pill.dataset.ind);
+      });
+    });
+
+    document.getElementById('demo-chat-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('demo-chat-input');
+      handleUserChat(input.value);
+      input.value = '';
+    });
+    document.getElementById('reset-chat-btn')?.addEventListener('click', () => loadDemoIndustry(currentInd));
+
+    // ROI Calculator
+    function formatMoney(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ' + I18N[currentLang].currency_unit;
+    }
+
+    function updateCalculator() {
+      const msgs = Number(document.getElementById('calc-msgs').value) || 0;
+      const pct = Number(document.getElementById('calc-pct').value) || 0;
+      const aov = Number(document.getElementById('calc-aov').value) || 0;
+      const missed = Math.round(msgs * (pct / 100));
+      const hours = Math.max(1, Math.round((msgs * 3) / 60));
+      const rev = missed * 0.10 * aov;
+      document.getElementById('calc-msgs-val').textContent = msgs.toString();
+      document.getElementById('calc-pct-val').textContent = pct + '%';
+      document.getElementById('calc-aov-val').textContent = formatMoney(aov);
+      document.getElementById('res-missed-leads').textContent = missed.toString();
+      document.getElementById('res-hours-saved').textContent = hours + ' ' + I18N[currentLang].hours_unit;
+      document.getElementById('res-revenue').textContent = formatMoney(rev);
+    }
+    ['calc-msgs', 'calc-pct', 'calc-aov'].forEach((id) => document.getElementById(id)?.addEventListener('input', updateCalculator));
+
+    // FAQs
+    function renderFAQs() {
+      const box = document.getElementById('faq-list');
+      if (!box) return;
+      box.innerHTML = FAQ_DATA[currentLang].map((item, idx) => `
+        <div class="glass-card overflow-hidden rounded-2xl">
+          <button type="button" data-faq="${idx}" aria-expanded="${idx === 0 ? 'true' : 'false'}" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left">
+            <span class="text-sm font-semibold text-white sm:text-base">${item.q}</span>
+            <i data-lucide="chevron-down" class="faq-icon h-4 w-4 shrink-0 text-cyan-400 transition-transform ${idx === 0 ? 'rotate-180' : ''}"></i>
+          </button>
+          <div class="faq-panel ${idx === 0 ? '' : 'hidden'} border-t border-slate-800/80 px-5 py-3.5 text-sm leading-relaxed text-slate-300">${item.a}</div>
+        </div>`).join('');
+      box.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const panel = btn.nextElementSibling;
+          const icon = btn.querySelector('.faq-icon');
+          const isOpen = !panel.classList.contains('hidden');
+          panel.classList.toggle('hidden', isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+          icon?.classList.toggle('rotate-180', !isOpen);
+        });
+      });
+    }
+
+    // Legal Terms Modal & Social Buttons
+    const termsModal = document.getElementById('terms-modal');
+    document.getElementById('open-terms-btn')?.addEventListener('click', () => {
+      termsModal?.classList.remove('hidden');
+      termsModal?.classList.add('flex');
+      refreshIcons();
+    });
+    const closeTerms = () => { termsModal?.classList.add('hidden'); termsModal?.classList.remove('flex'); };
+    document.getElementById('close-terms-modal')?.addEventListener('click', closeTerms);
+    document.getElementById('ok-terms-modal')?.addEventListener('click', closeTerms);
+    termsModal?.addEventListener('click', (e) => { if (e.target === termsModal) closeTerms(); });
+
+    document.querySelectorAll('.social-link-btn').forEach((btn) => {
+      btn.addEventListener('click', () => showToast(I18N[currentLang].toast_social(btn.dataset.social)));
+    });
+
+    // Demo Request Form
+    const demoForm = document.getElementById('demo-request-form');
+    const demoSuccess = document.getElementById('demo-form-success');
+    demoForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('req-name').value.trim();
+      const company = document.getElementById('req-company').value.trim();
+      const email = document.getElementById('req-email').value.trim();
+      const phone = document.getElementById('req-phone').value.trim();
+      const industry = document.getElementById('req-industry').value;
+      const channel = document.getElementById('req-channel').value;
+      document.getElementById('demo-success-text').textContent = I18N[currentLang].f_ok_msg(`${name} (${company}, ${email})`, industry, channel, phone);
+      demoForm.classList.add('hidden');
+      demoSuccess.classList.remove('hidden');
+      showToast(I18N[currentLang].toast_form);
+    });
+    document.getElementById('reset-demo-form')?.addEventListener('click', () => {
+      demoForm.reset();
+      demoSuccess.classList.add('hidden');
+      demoForm.classList.remove('hidden');
+    });
+
+    // Global Language Switcher
+    function setLanguage(lang) {
+      if (!I18N[lang]) return;
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.title = t.page_title;
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        if (b.dataset.lang === lang) {
+          b.className = 'lang-btn rounded-full bg-cyan-500/25 px-2.5 py-1 text-cyan-200 transition';
+        } else {
+          b.className = 'lang-btn rounded-full px-2.5 py-1 text-slate-400 transition hover:text-white';
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (t[key] !== undefined) el.textContent = t[key];
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (t[key] !== undefined) el.innerHTML = t[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (t[key] !== undefined) el.placeholder = t[key];
+      });
+
+      const indSel = document.getElementById('req-industry');
+      if (indSel) indSel.innerHTML = t.ind_options.map((o) => `<option>${o}</option>`).join('');
+      const chSel = document.getElementById('req-channel');
+      if (chSel) chSel.innerHTML = t.chan_options.map((o) => `<option>${o}</option>`).join('');
+
+      renderHeroChannel(currentHeroChannel);
+      renderStep(currentStepIdx);
+      loadDemoIndustry(currentInd);
+      updateCalculator();
+      renderFAQs();
+      renderFloatWidget();
+      refreshIcons();
+    }
+
+    // Floating DIGIX Q&A Widget (Single focused purpose)
+    const fwPanel = document.getElementById('float-widget-panel');
+    const fwToggle = document.getElementById('toggle-float-widget');
+    const fwClose = document.getElementById('close-float-widget');
+
+    function setFloatOpen(open) {
+      fwPanel?.classList.toggle('hidden', !open);
+      fwToggle?.setAttribute('aria-expanded', String(open));
+      if (open) refreshIcons();
+    }
+    fwToggle?.addEventListener('click', () => setFloatOpen(fwPanel.classList.contains('hidden')));
+    fwClose?.addEventListener('click', () => setFloatOpen(false));
+
+    function appendFwMsg(from, text) {
+      const box = document.getElementById('fw-test-messages');
+      if (!box) return;
+      const d = document.createElement('div');
+      d.className = from === 'user' ? 'chat-msg flex justify-end' : 'chat-msg flex justify-start';
+      d.innerHTML = from === 'user'
+        ? `<div class="max-w-[85%] rounded-2xl rounded-br-sm bg-indigo-600 px-3 py-2 text-white">${text}</div>`
+        : `<div class="max-w-[85%] rounded-2xl rounded-bl-sm border border-slate-700 bg-slate-800 px-3 py-2 text-slate-100">${text}</div>`;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function answerAboutDigix(text) {
+      const l = text.toLowerCase();
+      if (currentLang === 'ru') {
+        if (/привет|здравств|добрый/.test(l)) return 'Здравствуйте! Спросите о цене, каналах, отраслях, запуске, безопасности данных или контактах DIGIX.';
+        if (/цен|стоим|скольк|тариф|оплат|бесплат/.test(l)) return 'Стоимость зависит от каналов и объёма сообщений. Протестировать бота можно бесплатно, без карты — оставьте контакт в форме выше для расчёта.';
+        if (/канал|whatsapp|instagram|facebook|сайт|соцсет/.test(l)) return 'DIGIX работает на сайте, в WhatsApp, Instagram Direct и Facebook Messenger в едином потоке заявок.';
+        if (/запуск|настрой|установ|минут|долго|срок/.test(l)) return 'Внедрение проходит быстро и адаптируется под процессы вашей компании с сопровождением команды.';
+        if (/клиник|салон|недвиж|шоурум|магазин|ритейл|отрасл|кому|подход|бизнес/.test(l)) return 'DIGIX подходит для клиник, салонов, агентств недвижимости, шоурумов, e-commerce и сервисных компаний.';
+        if (/язык|румын|русск|англ/.test(l)) return 'Да, ассистент может общаться на румынском, русском и английском языках.';
+        if (/замен|команд|менедж|продаж/.test(l)) return 'Нет, DIGIX не заменяет команду — он берёт на себя рутину и ночные обращения, чтобы менеджеры получали готовые заявки.';
+        if (/сложн|не знает|ошиб|оператор|человек/.test(l)) return 'Если запрос сложный, бот собирает детали и передаёт диалог нужному специалисту вашей команды.';
+        if (/данн|конфид|безопас|политик|gdpr|защит/.test(l)) return 'Персональные данные обрабатываются строго согласно Политике конфиденциальности Digix MD (digix.md/ro/privacy-policy).';
+        if (/график|время|работ|час|24/.test(l)) return 'Команда работает Пн–Пт (09:00–18:00), а ИИ-ассистент доступен для клиентов 24/7.';
+        if (/контакт|email|почт|адрес|телефон|где/.test(l)) return 'E-mail: info@digix.md • Телефон: +373 78 318 879 • Кишинёв, ул. Колумна 89, MD-2001.';
+        if (/демо|начат|подключ|заявк|crm|лид/.test(l)) return 'Заявки собираются в удобный формат (e-mail, CRM или рабочий процесс). Чтобы начать, заполните форму «Запросить демо» внизу страницы.';
+        return 'Я могу рассказать про цены, каналы, запуск, отрасли, языки, безопасность данных, график работы и контакты DIGIX. Что именно вас интересует?';
+      }
+      if (currentLang === 'en') {
+        if (/^(hi|hello|hey|good)/.test(l)) return 'Hi! Ask me about pricing, channels, setup, industries, languages, data privacy, team hours, or how to get started with DIGIX.';
+        if (/price|cost|much|plan|free|pay/.test(l)) return 'Pricing depends on your channels and inquiry volume. Testing is free with no card required — submit the demo form for a tailored quote.';
+        if (/channel|whatsapp|instagram|facebook|site|web|social/.test(l)) return 'DIGIX covers your website, WhatsApp, Instagram Direct, and Facebook Messenger in one organized flow.';
+        if (/setup|time|long|minute|install|start|onboard/.test(l)) return 'Setup is fast and tailored to your workflow, with guided support from the team.';
+        if (/clinic|salon|real estate|showroom|retail|ecommerce|industr|business|who/.test(l)) return 'DIGIX fits clinics, salons, real estate agencies, showrooms, online stores, and service companies.';
+        if (/lang|romanian|russian|english/.test(l)) return 'Yes — the assistant can communicate in Romanian, Russian, and English.';
+        if (/replace|team|sales|human|staff/.test(l)) return 'No, DIGIX doesn’t replace your team. It handles repetitive and after-hours chats so staff focus on closing deals.';
+        if (/complex|hard|escalat|operator/.test(l)) return 'When a request is complex, the bot captures the key details and hands it off to your team.';
+        if (/data|privacy|safe|gdpr|policy|secure/.test(l)) return 'Personal data is handled according to the official Digix MD Privacy Policy (digix.md/ro/privacy-policy).';
+        if (/hour|schedule|open|24|weekend|night/.test(l)) return 'Our team works Mon–Fri (09:00–18:00), while the AI assistant replies 24/7 including evenings and weekends.';
+        if (/contact|email|address|phone|where|map/.test(l)) return 'Email: info@digix.md • Phone: +373 78 318 879 • 89 Columna St, MD-2001, Chișinău, Moldova.';
+        if (/demo|crm|lead|route|send/.test(l)) return 'Requests are organized and sent via email, CRM, or your team’s workflow. Use the demo form below to request a walkthrough.';
+        return 'I can answer questions about pricing, channels, setup, industries, languages, data privacy, working hours, and contacts. What would you like to know?';
+      }
+      if (/^(bună|buna|salut|hello|hey)/.test(l)) return 'Bună! Te pot ajuta cu informații despre preț, canale, instalare, industrii, limbi, protecția datelor, program sau date de contact.';
+      if (/preț|pret|cost|cat|cât|bani|tarif|gratuit|card|abonament/.test(l)) return 'Prețul depinde de canale și volumul de solicitări. Testarea inițială este gratuită și fără card bancar — completează formularul de demo pentru o ofertă exactă.';
+      if (/canal|whatsapp|instagram|facebook|site|rețel|retel/.test(l)) return 'DIGIX funcționează pe website, WhatsApp, Instagram Direct și Facebook Messenger într-un singur flux orientat pe organizarea solicitărilor.';
+      if (/instal|setup|minut|dur|rapid|încep|incep|porni/.test(l)) return 'Instalarea este rapidă și adaptată procesului companiei tale — îți oferim ghidaj clar pas cu pas.';
+      if (/clinic|salon|imobili|showroom|retail|magazin|servici|industri|afacer|cui/.test(l)) return 'DIGIX este potrivit pentru clinici și centre medicale, saloane, agenții imobiliare, showroom-uri, magazine online și companii de servicii.';
+      if (/limb|român|roman|rus|englez/.test(l)) return 'Da, asistentul AI poate comunica natural în română, rusă și engleză, în funcție de client.';
+      if (/înlocui|inlocui|echip|vânz|vanz|oamen/.test(l)) return 'Nu. DIGIX nu înlocuiește echipa de vânzări — preia întrebările repetitive și mesajele din afara programului, ca echipa să se concentreze pe clienții relevanți.';
+      if (/complex|nu știe|nu stie|operator|om|blocaj/.test(l)) return 'Dacă o solicitare este complexă, asistentul colectează detaliile necesare și o transmite mai departe către persoana responsabilă din echipă.';
+      if (/date|confiden|gdpr|politic|secur|protej|sigur/.test(l)) return 'Datele personale sunt prelucrate conform Politicii de confidențialitate oficiale Digix MD (digix.md/ro/privacy-policy).';
+      if (/program|oră|ora|ore|luni|vineri|weekend|seara|24/.test(l)) return 'Programul echipei este Luni – Vineri (09:00 – 18:00), iar asistentul AI rămâne disponibil 24/7, inclusiv seara și în weekend.';
+      if (/contact|e-mail|email|adres|telefon|unde|hart|poșt|post|cod/.test(l)) return 'E-mail: info@digix.md • Telefon: +373 78 318 879 • str. Columna 89, MD-2001, Chișinău, Republica Moldova.';
+      if (/crm|lead|solicit|trimit|demo/.test(l)) return 'Solicitările colectate (nume, telefon, serviciu și detalii) sunt transmise către echipă prin e-mail, CRM sau fluxul stabilit. Poți cere o demonstrație din formularul de mai jos.';
+      return 'Îți pot răspunde la întrebări despre preț, canale, instalare, industrii, limbi suportate, protecția datelor, program, CRM și date de contact. Despre ce vrei să afli?';
+    }
+
+    function appendFwCta() {
+      const box = document.getElementById('fw-test-messages');
+      if (!box) return;
+      const old = box.querySelector('.fw-cta-wrap');
+      if (old) old.remove();
+      const w = document.createElement('div');
+      w.className = 'fw-cta-wrap chat-msg pt-1';
+      w.innerHTML = `<button type="button" class="fw-demo-jump btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold text-white">${I18N[currentLang].fw_cta_btn} <i data-lucide="arrow-right" class="h-3 w-3"></i></button>`;
+      w.querySelector('.fw-demo-jump')?.addEventListener('click', () => {
+        setFloatOpen(false);
+        document.getElementById('contact-demo')?.scrollIntoView({ behavior: 'smooth' });
+      });
+      box.appendChild(w);
+      box.scrollTop = box.scrollHeight;
+      refreshIcons();
+    }
+
+    function sendFwQuestion(raw) {
+      const val = raw.trim();
+      if (!val) return;
+      appendFwMsg('user', val.replace(/</g, '&lt;').replace(/>/g, '&gt;'));
+      setTimeout(() => {
+        appendFwMsg('bot', answerAboutDigix(val));
+        appendFwCta();
+      }, 260);
+    }
+
+    function renderFloatWidget() {
+      const t = I18N[currentLang];
+      const msgBox = document.getElementById('fw-test-messages');
+      if (msgBox) {
+        msgBox.innerHTML = '';
+        appendFwMsg('bot', t.fw_bot_greet);
+      }
+      const chips = document.getElementById('fw-faq-chips');
+      if (chips) {
+        chips.innerHTML = t.fw_quick.map((item, i) => `<button type="button" data-fwq="${i}" class="rounded-full border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-[10px] font-medium text-cyan-200 transition hover:border-cyan-400 hover:bg-cyan-500/15">${item.q}</button>`).join('');
+        chips.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = t.fw_quick[Number(btn.dataset.fwq)];
+            appendFwMsg('user', item.q);
+            setTimeout(() => {
+              appendFwMsg('bot', item.a);
+              appendFwCta();
+            }, 240);
+          });
+        });
+      }
+    }
+
+    document.getElementById('fw-test-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('fw-test-input');
+      sendFwQuestion(inp.value);
+      inp.value = '';
+    });
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+
+    // Scroll Progress Bar
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0;
+      progressBar.style.width = pct.toFixed(1) + '%';
+    }, { passive: true });
+
+    // Discrete Scroll Reveal Animations
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll('.reveal-on-scroll').forEach((el) => el.classList.add('is-visible'));
+    }
+
+    // Init
+    setLanguage('ro');
+  </script>
+</script>
+</body>
+</html>
